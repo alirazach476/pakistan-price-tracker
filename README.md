@@ -91,6 +91,31 @@ Accuracy on 13 December 2026: 40 of 40 questions in `eval/questions.json` (`open
 The instructions were improved after a wrong answer, using these same questions, so expect lower
 accuracy on new ones. Check the SQL and table shown with each answer.
 
+## Airflow
+
+`airflow/dags/price_pipeline.py` runs collect, build, PySpark and dbt in order, with no schedule.
+It needs Docker Desktop, which on Windows needs WSL. Not yet run inside Airflow.
+
+```powershell
+docker compose -f airflow/docker-compose.yml up --build   # http://localhost:8080
+```
+
+## Tableau Public
+
+`python -m pipeline.tableau_export` writes `data/tableau/prices.csv` and `exchange_rates.csv`
+from official sources only; Tableau Public shows its data to everyone. Credit PBS, WFP and the
+World Bank on the dashboard.
+
+In Tableau Public, connect to `prices.csv` and build:
+
+1. Price trend: `date` on Columns, average `price` on Rows, filters for `item_name`, `city` and `source`.
+2. Price index: a calculated field for each item's first date, `{FIXED [item_name] : MIN([date])}`,
+   one for its price then, `{FIXED [item_name] : AVG(IF [date] = [First date] THEN [price] END)}`,
+   and `100 * AVG([price]) / ATTR([First price])`.
+3. Fuel and food: the index with `category` on Colour.
+
+PBS and WFP are separate series, so keep `source` as a filter rather than averaging them.
+
 ## Sources
 
 | Source | Data | Status |

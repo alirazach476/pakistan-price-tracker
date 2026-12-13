@@ -1,0 +1,15 @@
+# Run from the project folder:  docker compose -f airflow/docker-compose.yml up --build
+# Then open http://localhost:8080 (user "admin"; the password is printed in the log).
+services:
+  airflow:
+    build:
+      context: ..
+      dockerfile: airflow/Dockerfile
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/project/airflow/dags
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ..:/opt/airflow/project
