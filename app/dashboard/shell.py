@@ -6,7 +6,7 @@ import pandas as pd
 import streamlit as st
 
 from . import charts, data, filters, ui
-from .views import (cities, currency, explorer, food, fuel, grocery, history, inflation, market, monitoring, overview,
+from .views import (cities, construction, currency, explorer, food, fuel, grocery, history, inflation, market, monitoring, overview,
                     sources)
 
 log = logging.getLogger(__name__)
@@ -16,7 +16,8 @@ MENU = {
     "Prices": [("food", "Food Price Intelligence", "nutrition", food),
                ("grocery", "Grocery Price Comparison", "storefront", grocery),
                ("products", "Product Explorer", "search", explorer),
-               ("cities", "City Comparison", "map", cities)],
+               ("cities", "City Comparison", "map", cities),
+               ("construction", "Construction Materials", "construction", construction)],
     "Economy": [("inflation", "Inflation Analytics", "trending_up", inflation),
                 ("fuel", "Fuel & Energy", "local_gas_station", fuel),
                 ("currency", "Currency & Exchange Rates", "currency_exchange", currency),

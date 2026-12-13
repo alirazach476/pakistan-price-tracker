@@ -9,6 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from pipeline import analysis, assistant, catalogue, recent
+from pipeline import construction as build
 
 ROOT = Path(__file__).resolve().parents[2]
 WAREHOUSE = ROOT / analysis.WAREHOUSE
@@ -104,6 +105,18 @@ def cpi() -> pd.DataFrame:
 def daily_rates() -> pd.DataFrame:
     """Daily market mid rates in rupees (rows: days, columns: currency)."""
     path = ROOT / "data" / recent.DAILY_FILE
+    return _dated(str(path), _stamp(path))
+
+
+def construction() -> pd.DataFrame:
+    """PBS building materials and wages by city (python -m pipeline.construction)."""
+    path = ROOT / "data" / build.BUILD_FILE
+    return _dated(str(path), _stamp(path)).reset_index()
+
+
+def fossils() -> pd.DataFrame:
+    """World Bank monthly coal, crude oil and natural gas prices, in US dollars."""
+    path = ROOT / "data" / build.FOSSIL_FILE
     return _dated(str(path), _stamp(path))
 
 

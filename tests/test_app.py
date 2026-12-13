@@ -7,7 +7,7 @@ pytest.importorskip("streamlit")
 pytestmark = pytest.mark.skipif(not (ROOT / "data/warehouse/prices.duckdb").exists(),
                                 reason="needs the built warehouse")
 PAGES = ["overview", "food", "grocery", "products", "cities", "inflation", "fuel", "currency", "history", "insights",
-         "sources", "monitoring"]
+         "sources", "monitoring", "construction"]
 
 
 def page(name: str, **state):

@@ -31,6 +31,15 @@ def official() -> pd.DataFrame:
             days = (pd.Timestamp.now().normalize() - newest).days
             rows.append({"Source": name, "What": what, "Records": len(table), "Released": often, "Latest price": newest,
                          "Days old": days, "State": ui.age(days, usual)[1], "Terms": licence})
+    built, fossils = data.construction(), data.fossils().reset_index()
+    for name, what, terms, table in (
+            ("PBS (construction)", "Building materials and wages by city, latest month", "Public statistics, credit required", built),
+            ("World Bank (Pink Sheet)", "World coal, crude oil and natural gas prices", "World Bank, credit required", fossils)):
+        if len(table):
+            newest = table.date.max()
+            days = (pd.Timestamp.now().normalize() - newest).days
+            rows.append({"Source": name, "What": what, "Records": len(table), "Released": "Monthly", "Latest price": newest,
+                         "Days old": days, "State": ui.age(days, 31)[1], "Terms": terms})
     return pd.DataFrame(rows)
 
 

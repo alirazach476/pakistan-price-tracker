@@ -51,7 +51,7 @@ holds up once extreme months are discounted.
 streamlit run app/streamlit_app.py   # opens http://localhost:8501, this computer only
 ```
 
-Twelve pages: overview, food prices, grocery shops, product explorer, cities, inflation, fuel,
+Thirteen pages: overview, food prices, grocery shops, product explorer, cities, construction, inflation, fuel,
 currency, history, insights (with the assistant), data sources and pipeline monitoring. Filters
 stay in the address bar, so a view can be bookmarked. Light and dark follow the system or the
 button at the top right.
@@ -90,6 +90,13 @@ with no file or network access and at most 200 rows. The question and result go 
 Accuracy on 13 December 2026: 40 of 40 questions in `eval/questions.json` (`openai/gpt-oss-120b`).
 The instructions were improved after a wrong answer, using these same questions, so expect lower
 accuracy on new ones. Check the SQL and table shown with each answer.
+
+## Construction materials and fossil fuels
+
+`python -m pipeline.construction` downloads the Pakistan Bureau of Statistics construction prices
+by city (cement, bricks, iron bars, sand, gravel, blocks, paint, daily wages) and the World Bank
+monthly coal, crude oil and natural gas prices. PBS keeps only the latest month online, so run it
+monthly if you want a history. World prices are in US dollars and are not Pakistani retail prices.
 
 ## Airflow
 

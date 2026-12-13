@@ -53,6 +53,34 @@ def against_food(f, driver: str, line: pd.Series, key: str):
     ui.causation()
 
 
+def fossil_fuels(f):
+    """International prices in dollars, one chart for each kind so units never share an axis."""
+    table = data.fossils()
+    if table.empty:
+        ui.nothing("Run `python -m pipeline.construction` to download them.", "No world fuel prices yet")
+        return
+    st.caption("World Bank monthly averages in US dollars. International market prices, not what is paid at a pump or "
+               "depot in Pakistan.")
+    wide = table.reset_index().pivot_table(index="date", columns="commodity", values="price")
+    latest = wide.iloc[-1]
+    for start in range(0, len(wide.columns), 4):
+        for column, name in zip(st.columns(4), list(wide.columns)[start:start + 4]):
+            line = wide[name].dropna()
+            unit = table[table.commodity == name].unit.iloc[0]
+            step = (line.iloc[-1] / line.iloc[-13] - 1) * 100 if len(line) > 12 else None
+            with column:
+                ui.kpi(f"fossil_{start}_{list(wide.columns).index(name)}", name, f"${latest[name]:,.2f}", unit.split(" per ")[1],
+                       ui.delta(step, "in 12 months"), line.tail(60))
+    shown = f.crop(wide)
+    for kind in ("Coal", "Crude oil", "Natural gas"):
+        columns = list(table[table.kind == kind].commodity.unique())
+        unit = table[table.kind == kind].unit.iloc[0]
+        lines = shown[columns].dropna(how="all")
+        ui.chart(f"fossil_{kind.split()[0].lower()}", kind,
+                 charts.lines(lines, unit=unit, number=",.2f") if len(lines) > 1 else None,
+                 f"{unit}, monthly.", lines, "Choose a longer period.")
+
+
 def render(f):
     ui.head("Fuel & energy", "Petrol, diesel, LPG and household energy, and whether food prices follow them.")
     names = data.names()
@@ -67,7 +95,7 @@ def render(f):
             after = "in 4 weeks" + (f"; {half[key]:+.0f}% in 26 weeks" if pd.notna(half.get(key)) else "")
             ui.kpi(f"fuel_{key}", names[key], f"Rs {table[key].iloc[-1]:,.1f}", unit, ui.delta(month.get(key), after),
                    table[key], ":material/local_gas_station:")
-    prices, food, home = st.tabs(["Prices", "Fuel and food", "Household energy"])
+    prices, food, home, world = st.tabs(["Prices", "Fuel and food", "Household energy", "World coal, oil and gas"])
 
     with prices:
         left, right = st.columns(2)
@@ -108,3 +136,5 @@ def render(f):
                 line = shown[[name]].rename(columns={name: title}).dropna() if has else None
                 ui.chart(f"energy_{key}", title, charts.lines(line, unit=unit, height=260, number=",.2f") if has else None,
                          f.city if local else "Average of all cities", line)
+    with world:
+        fossil_fuels(f)
