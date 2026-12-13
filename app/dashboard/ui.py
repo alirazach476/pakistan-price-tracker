@@ -18,6 +18,13 @@ ICONS = {"wheat_flour": "🌾", "sugar": "🍬", "cooking_oil": "🛢️", "chic
          "daal_masoor": "🫘", "daal_chana": "🫘", "daal_moong": "🫘", "daal_mash": "🫘"}
 
 
+def open_product(pid: str):
+    """Go to a product's own page."""
+    st.session_state["product_id"] = pid
+    if "product" in PAGES:
+        st.switch_page(PAGES["product"])
+
+
 def inject():
     """The style sheet, plus this theme's colours as CSS variables."""
     t = charts.tokens()
@@ -119,6 +126,8 @@ def price_tiles(table: pd.DataFrame, keys: list, names: dict, units: pd.Series, 
             with column:
                 kpi(f"{prefix}_{key}", f"{ICONS.get(key, '')} {names[key]}".strip(), f"Rs {line.iloc[-1]:,.0f}", f"per {units[key]}",
                     delta(step, "in 4 weeks"), line)
+                if st.button("Details", key=f"open_{prefix}_{key}", type="tertiary", icon=":material/open_in_new:"):
+                    open_product(f"o:{key}")
 
 
 def insight(title: str, body: str, tone: str = "info"):

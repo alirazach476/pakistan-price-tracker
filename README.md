@@ -125,6 +125,16 @@ Accuracy on 13 December 2026: 40 of 40 questions in `eval/questions.json` (`open
 The instructions were improved after a wrong answer, using these same questions, so expect lower
 accuracy on new ones. Check the SQL and table shown with each answer.
 
+## Product pages and pictures
+
+Press View details on any product to open its page: picture, price details, the same product in
+other shops and history. `python -m pipeline.photos` collects picture links from the saved shop
+files and the lead photo of a Wikipedia article for each fuel, material and essential
+(`mapping/photos.csv`). Shop pictures are linked from the shop's own site, never downloaded or
+committed, and are not shown when `PRICE_TRACKER_PUBLIC=1`. Shops saved by hand are not contacted.
+`python -m pipeline.photos --pages 300` fills in more pictures from shop product pages, and a
+product's page has a box for adding your own picture link.
+
 ## Construction materials and fossil fuels
 
 `python -m pipeline.construction` downloads the Pakistan Bureau of Statistics construction prices
@@ -176,6 +186,7 @@ Groq. No shop data is included. Their accuracy has not been measured on a questi
 | [exchange-api](https://github.com/fawazahmed0/exchange-api) | Daily market mid rates | Working; CC0 |
 | [Metro Online](https://www.metro-online.pk) | Daily Lahore shelf prices (Canal store) | Working; terms bar republishing its text and graphics |
 | [Online Cash and Carry](https://occ.com.pk) | Daily Islamabad catalogue (public store API) | Opt-in (`--source occ`): prices look old |
+| [Cement Baba](https://cementbaba.com) | Listed cement and tile bond prices in Lahore, delivered, bulk orders (one-off, `--shop cementbaba`) | Private use only |
 | [Naheed.pk](https://www.naheed.pk) | Karachi shelf prices | Off: returns 403 to automated clients. Needs permission |
 
 PSO is not used: its copyright page bars incorporating site content into other works,

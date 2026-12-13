@@ -165,3 +165,12 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 [class*="st-key-card_"] [data-testid="stElementToolbar"] { right: 5.6rem; }
 
 @media (max-width: 640px) { .ppt-stats { grid-template-columns: 1fr; } .st-key-board { padding: 1.2rem 1rem; } .ppt-hero { padding: 1.3rem 1.2rem; } .ppt-hero .ppt-title { font-size: 1.5rem; } }
+
+/* Product pictures: shop photos come in every shape, so each sits whole on a white tile. */
+.ppt-photo { height: 170px; border-radius: 14px; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.ppt-photo img { max-width: 100%; max-height: 100%; object-fit: contain; transition: transform .3s ease; }
+.ppt-photo.big { height: 420px; }
+[class*="st-key-card_"]:hover .ppt-photo img { transform: scale(1.06); }
+.ppt-product .name { font-weight: 620; font-size: .9rem; line-height: 1.35; height: 2.7em; overflow: hidden; }
+.ppt-product .price { font-weight: 750; font-size: 1.25rem; letter-spacing: -.02em; margin-top: .25rem; }
+.ppt-product .note { font-size: .76rem; opacity: .66; min-height: 1.2em; }

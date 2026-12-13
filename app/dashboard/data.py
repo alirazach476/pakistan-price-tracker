@@ -9,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from pipeline import analysis, assistant, catalogue, recent
-from pipeline import agents
+from pipeline import agents, photos
 from pipeline import construction as build
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -119,6 +119,63 @@ def fossils() -> pd.DataFrame:
     """World Bank monthly coal, crude oil and natural gas prices, in US dollars."""
     path = ROOT / "data" / build.FOSSIL_FILE
     return _dated(str(path), _stamp(path))
+
+
+def world_materials() -> pd.DataFrame:
+    """World Bank monthly metal and timber prices, in US dollars."""
+    path = ROOT / "data" / build.WORLD_FILE
+    return _dated(str(path), _stamp(path))
+
+
+@st.cache_data(show_spinner=False)
+def _topic_photos(stamp):
+    if not photos.TOPIC_FILE.exists():
+        return pd.DataFrame(columns=["image", "page"])
+    return pd.read_csv(photos.TOPIC_FILE).set_index("key")
+
+
+def topic_photos() -> pd.DataFrame:
+    return _topic_photos(_stamp(photos.TOPIC_FILE))
+
+
+@st.cache_data(show_spinner=False)
+def _saved_images(stamp) -> dict:
+    if PUBLIC or not photos.SAVED_FILE.exists():
+        return {}
+    table = pd.read_csv(photos.SAVED_FILE).fillna("")
+    by_name = dict(zip(zip(table.platform, table["name"]), table.image))
+    by_name.update({(p, u): i for p, u, i in zip(table.platform, table.url, table.image) if u})
+    return by_name
+
+
+def saved_images() -> dict:
+    """(shop, product name or page address) -> the shop's own picture link."""
+    return _saved_images(_stamp(photos.SAVED_FILE))
+
+
+def page_images() -> dict:
+    """Pictures found by opening a product before; page address -> picture link or None."""
+    if PUBLIC or not photos.PAGE_FILE.exists():
+        return {}
+    return json.loads(photos.PAGE_FILE.read_text(encoding="utf-8"))
+
+
+def own_images() -> dict:
+    """Picture links pasted by hand; product id -> link."""
+    if PUBLIC or not photos.OWN_FILE.exists():
+        return {}
+    return json.loads(photos.OWN_FILE.read_text(encoding="utf-8"))
+
+
+@st.cache_data(show_spinner=False)
+def _brand_photos(stamp):
+    if not photos.BRAND_FILE.exists():
+        return pd.DataFrame(columns=["item", "brand", "maker", "image", "page"])
+    return pd.read_csv(photos.BRAND_FILE)
+
+
+def brand_photos() -> pd.DataFrame:
+    return _brand_photos(_stamp(photos.BRAND_FILE))
 
 
 def items() -> pd.DataFrame:

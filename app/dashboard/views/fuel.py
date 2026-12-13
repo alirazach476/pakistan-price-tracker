@@ -95,6 +95,8 @@ def render(f):
             after = "in 4 weeks" + (f"; {half[key]:+.0f}% in 26 weeks" if pd.notna(half.get(key)) else "")
             ui.kpi(f"fuel_{key}", names[key], f"Rs {table[key].iloc[-1]:,.1f}", unit, ui.delta(month.get(key), after),
                    table[key], ":material/local_gas_station:")
+            if st.button("Details", key=f"open_fuel_{key}", type="tertiary", icon=":material/open_in_new:"):
+                ui.open_product(f"o:{key}")
     prices, food, home, world = st.tabs(["Prices", "Fuel and food", "Household energy", "World coal, oil and gas"])
 
     with prices:

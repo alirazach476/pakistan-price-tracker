@@ -193,6 +193,7 @@ Limits: Metro `product_url` is the category page. `brand` and `subcategory` can 
 | microtech.net.pk, w11stop.com | Not collected | Terms bar copying or reproducing without written permission |
 | tejar.pk | Not collected | Listings load through `/tejar_ajax/`, which robots disallows |
 | masterpaints.com | Not collected | No prices seen on catalogue pages |
+| cementbaba.com | Collected (17 cement and tile bond listings, 2026-12-13) | WooCommerce Store API; robots.txt allows all; terms reserve rights but do not ban automated reading; private use, pictures linked not copied |
 | esupplier.pk, toolstation.com.pk, asiantoolscenter.com, myperfume.pk | Collected (tools and perfume, 2026-12-13) | WooCommerce Store API; no scraping ban found (Asian Tools Center and MyPerfume have no real terms page) |
 | scentnblush.com | Collected from product pages (2026-12-13) | Robots allows; terms page carries no scraping ban |
 | purchaser.com.pk | Not collected | Terms claim the listings and bar use without written consent |

@@ -11,6 +11,7 @@ Reads ./data only; files kept in R2 need downloading first.
 import csv
 import html
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -188,6 +189,23 @@ def malmo_records(path: Path, date: str, mapping):
 
 
 BAKERY = BAKERY[:-1] + (("malmo", malmo_records),)
+
+
+def cementbaba_records(path: Path, date: str, mapping):
+    """A Lahore seller with no categories of its own; the bag weight is in each description."""
+    weights = {}
+    for item in json.loads(path.read_bytes()):
+        text = re.sub(r"<[^>]+>", " ", f"{item.get('short_description', '')} {item.get('description', '')}")
+        if found := re.search(r"Weight\s*:\s*(\d+)\s*KG", text, re.I):
+            weights[str(item["id"])] = float(found[1])
+    for row in woo_records("cementbaba")(path, date, mapping):
+        kind = "Tile bond" if "bond" in row["product_name"].lower() else "Cement"
+        size = weights.get(row["product_id"])
+        yield {**row, "city": "Lahore", "category": kind, "pack_size": size, "unit": "kg" if size else None,
+               "price_per_kg": round(row["selling_price"] / size, 2) if size else None}
+
+
+OTHER += (("cementbaba", cementbaba_records),)
 
 
 def is_collection(path: Path) -> bool:

@@ -1,7 +1,7 @@
 import pandas as pd
 import streamlit as st
 
-from .. import charts, data, ui
+from .. import charts, data, items, ui
 
 TILES = (("Cement", ":material/inventory_2:"), ("Bricks, first class", ":material/grid_view:"),
          ("Iron bars, 1/2 in grade 40", ":material/straighten:"), ("Sand", ":material/landscape:"),
@@ -34,7 +34,12 @@ def render(f):
                 ui.kpi(f"build_{start}_{item.split()[0].strip(',')}", item, f"Rs {value:,.0f}", f"per {rows.unit.iloc[0]}",
                        f'<span class="muted">Rs {rows.price.min():,.0f} to {rows.price.max():,.0f} in {rows.city.nunique()} cities'
                        + ("" if len(here) or not local else f"; no figure for {ui.text(f.city)}") + "</span>", icon=icon)
+                if st.button("Photo and details", key=f"open_build_{start}_{rows['item'].iloc[0]}", type="tertiary",
+                             icon=":material/open_in_new:"):
+                    ui.open_product(f"o:{item}")
 
+    items.brand_gallery("Cement")
+    items.cement_seller()
     materials, wages, shops = st.tabs(["Materials by city", "Daily wages", "In online shops"])
     with materials:
         materials_list = list(urban[urban.group == "Material"]["item"].unique())
@@ -76,9 +81,9 @@ def render(f):
     with shops:
         if ui.shops_only():
             products = data.products()
-            trades = products[products.shop_type.isin(["Paint", "Sanitary", "Tools", "Electrical"])]
+            trades = products[products.shop_type.isin(["Construction", "Paint", "Sanitary", "Tools", "Electrical"])]
             count = trades.groupby("shop_type").size().sort_values(ascending=False)
             ui.chart("build_shops", "Building products listed by online shops",
                      charts.donut(count, center=f"{int(count.sum()):,}") if len(count) else None,
-                     "Paint, sanitary ware, tools and electrical fittings.", count.rename("products"))
+                     "Cement, paint, sanitary ware, tools and electrical fittings.", count.rename("products"))
             ui.link("products", "Search them in the Product Explorer")

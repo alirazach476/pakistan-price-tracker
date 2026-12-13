@@ -49,6 +49,7 @@ WOO = {
     "toolstation": "https://toolstation.com.pk",
     "asiantoolscenter": "https://asiantoolscenter.com",
     "myperfume": "https://myperfume.pk",
+    "cementbaba": "https://cementbaba.com",  # robots and terms checked 2026-12-13
 }
 VEGAS = "https://www.vegas.pk"
 VEGAS_DEPARTMENTS = ["makeup", "Skin-Care", "hair-care", "Fragrance", "persoanal-care",
@@ -289,6 +290,7 @@ SHOPS.update(houseoftools=woo, thetoolsstore=woo, ingcotool=woo)  # tool shops, 
 SHOPS.update(porta=woo, iqbalsanitary=woo)  # sanitary shops, opt-in
 SHOPS.update(subrang=woo, pakcommunications=woo)  # paint and networking, opt-in
 SHOPS.update(esupplier=woo, toolstation=woo, asiantoolscenter=woo, myperfume=woo)  # tools and perfume, opt-in
+SHOPS["cementbaba"] = woo  # a Lahore cement seller, opt-in
 
 
 def register_more():

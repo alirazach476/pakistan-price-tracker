@@ -7,7 +7,7 @@ import streamlit as st
 
 from . import charts, data, filters, ui
 from .views import (agents, cities, construction, currency, explorer, food, fuel, grocery, history, inflation, market, monitoring, overview,
-                    sources)
+                    product, sources)
 
 log = logging.getLogger(__name__)
 # section -> [(address, title, icon, page)]
@@ -16,6 +16,7 @@ MENU = {
     "Prices": [("food", "Food Price Intelligence", "nutrition", food),
                ("grocery", "Grocery Price Comparison", "storefront", grocery),
                ("products", "Product Explorer", "search", explorer),
+               ("product", "Product", "sell", product),
                ("cities", "City Comparison", "map", cities),
                ("construction", "Construction Materials", "construction", construction)],
     "Economy": [("inflation", "Inflation Analytics", "trending_up", inflation),
@@ -82,7 +83,8 @@ def run(only: str | None = None):
     for section, entries in MENU.items():
         menu[section] = []
         for address, title, icon, view in entries:
-            page = st.Page(lambda: None, title=title, icon=f":material/{icon}:", url_path=address, default=address == "overview")
+            page = st.Page(lambda: None, title=title, icon=f":material/{icon}:", url_path=address, default=address == "overview",
+                           visibility="hidden" if address == "product" else "visible")
             pages[address] = page
             menu[section].append(page)
     ui.PAGES.clear()

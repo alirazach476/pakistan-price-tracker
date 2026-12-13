@@ -40,13 +40,26 @@ ITEMS = {
 }  # petrol and diesel are in the files too, but the weekly PBS data already has them
 # Pink Sheet column -> (name, unit, kind)
 FOSSILS = {
+    "Crude oil, average": ("Crude oil, average", "US$ per barrel", "Crude oil"),
     "Crude oil, Brent": ("Crude oil, Brent", "US$ per barrel", "Crude oil"),
+    "Crude oil, WTI": ("Crude oil, WTI", "US$ per barrel", "Crude oil"),
     "Crude oil, Dubai": ("Crude oil, Dubai", "US$ per barrel", "Crude oil"),
     "Coal, Australian": ("Coal, Australian", "US$ per tonne", "Coal"),
     "Coal, South African": ("Coal, South African", "US$ per tonne", "Coal"),
     "Natural gas, US": ("Natural gas, US", "US$ per mmbtu", "Natural gas"),
     "Natural gas, Europe": ("Natural gas, Europe", "US$ per mmbtu", "Natural gas"),
     "Liquefied natural gas, Japan": ("LNG, Japan", "US$ per mmbtu", "Natural gas"),
+}
+
+
+# building materials traded on world markets, from the same Pink Sheet
+WORLD_FILE = Path("external/worldbank/materials_monthly.csv")
+WORLD = {
+    "Aluminum": ("Aluminium", "US$ per tonne", "Metal"), "Iron ore, cfr spot": ("Iron ore", "US$ per dry tonne", "Metal"),
+    "Copper": ("Copper", "US$ per tonne", "Metal"), "Lead": ("Lead", "US$ per tonne", "Metal"),
+    "Tin": ("Tin", "US$ per tonne", "Metal"), "Nickel": ("Nickel", "US$ per tonne", "Metal"),
+    "Zinc": ("Zinc", "US$ per tonne", "Metal"), "Logs, Cameroon": ("Timber logs", "US$ per cubic metre", "Timber"),
+    "Sawnwood, Cameroon": ("Sawn timber", "US$ per cubic metre", "Timber"), "Plywood": ("Plywood", "US cents per sheet", "Timber"),
 }
 
 
@@ -71,7 +84,7 @@ def parse_construction(content: bytes, area: str) -> pd.DataFrame:
     return pd.DataFrame(out, columns=["date", "area", "city", "item", "unit", "group", "price"])
 
 
-def parse_fossils(content: bytes, since: int = 2004) -> pd.DataFrame:
+def parse_fossils(content: bytes, since: int = 2004, series: dict = FOSSILS) -> pd.DataFrame:
     sheet = openpyxl.load_workbook(io.BytesIO(content), data_only=True, read_only=True)["Monthly Prices"]
     rows = list(sheet.iter_rows(values_only=True))
     head = next(i for i, row in enumerate(rows) if "Crude oil, Brent" in [str(c).strip() for c in row])
@@ -81,7 +94,9 @@ def parse_fossils(content: bytes, since: int = 2004) -> pd.DataFrame:
         label = str(row[0] or "")  # like 2026M11
         if "M" not in label or int(label[:4]) < since:
             continue
-        for source, (name, unit, kind) in FOSSILS.items():
+        for source, (name, unit, kind) in series.items():
+            if source not in names:
+                continue
             price = row[names.index(source)]
             if isinstance(price, (int, float)):
                 out.append((f"{label[:4]}-{label[5:]}-01", name, unit, kind, round(float(price), 3)))
@@ -103,8 +118,9 @@ def main(data=Path("data")) -> int:
     if path.exists():  # keep earlier months
         earlier = pd.read_csv(path)
         built = pd.concat([earlier[~earlier.date.isin(built.date)], built])
-    fossils = parse_fossils(fetch("worldbank_pink", "monthly.xlsx", PINK))
-    for table, target in ((built, path), (fossils, data / FOSSIL_FILE)):
+    pink = fetch("worldbank_pink", "monthly.xlsx", PINK)
+    for table, target in ((built, path), (parse_fossils(pink), data / FOSSIL_FILE),
+                          (parse_fossils(pink, series=WORLD), data / WORLD_FILE)):
         if table.empty:
             raise ValueError(f"nothing parsed for {target.name}")
         target.parent.mkdir(parents=True, exist_ok=True)
