@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+data/
+.pytest_cache/
+
+# Saved shop pages: private, never upload
+toolsmart/
+rainbowcc/
+dvago/
+servaid/
+alfatah/
+clopal/
+digilog/
+electrobes/
+zamzam/
+
+# Build output
+dbt/target/
+dbt/logs/
+dbt/.user.yml
+.ipynb_checkpoints/

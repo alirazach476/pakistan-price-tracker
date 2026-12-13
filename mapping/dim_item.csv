@@ -1,0 +1,25 @@
+item_key,item_name,category,standard_unit
+wheat_flour,Wheat flour (atta),staple,kg
+rice_basmati,"Rice, basmati broken",staple,kg
+rice_irri,"Rice, IRRI-6/9",staple,kg
+sugar,Sugar (refined),staple,kg
+salt,Salt,staple,kg
+bread,"Bread, plain small",staple,each
+cooking_oil,Cooking oil,oil_fat,l
+ghee,Vegetable ghee,oil_fat,kg
+milk,Fresh milk,dairy_egg,l
+eggs,Eggs,dairy_egg,dozen
+chicken,"Chicken, broiler (live)",meat,kg
+beef,Beef with bone,meat,kg
+tomatoes,Tomatoes,vegetable,kg
+onions,Onions,vegetable,kg
+potatoes,Potatoes,vegetable,kg
+garlic,Garlic,vegetable,kg
+daal_masoor,Daal masoor,pulse,kg
+daal_chana,Daal chana,pulse,kg
+daal_moong,Daal moong,pulse,kg
+daal_mash,Daal mash,pulse,kg
+tea,Tea (packaged),beverage,kg
+petrol,Petrol,fuel,l
+diesel,High-speed diesel,fuel,l
+lpg,LPG,fuel,kg

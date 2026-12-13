@@ -1,0 +1,56 @@
+platform,category,category_group
+metro,Cooking-Essentials,Cooking essentials
+occ,Spices,Cooking essentials
+occ,Oil And Ghee,Cooking essentials
+occ,Grain,Cooking essentials
+occ,Herbs & Spices,Cooking essentials
+metro,Grocery,General grocery
+metro,METRO-Brands,General grocery
+occ,Sauce&Spread,General grocery
+occ,Pickles,General grocery
+occ,Pasta & Noodles,General grocery
+occ,Grocery,General grocery
+occ,Nestle,General grocery
+rainbow,GROCERY,General grocery
+rainbow,PROMOTION,General grocery
+metro,Dairy,Dairy & breakfast
+occ,Breakfast Products,Dairy & breakfast
+occ,Milk,Dairy & breakfast
+rainbow,BREAKFAST & DAIRY,Dairy & breakfast
+metro,Beverages,Beverages
+occ,Beverages,Beverages
+occ,Tapal,Beverages
+occ,Coffee,Beverages
+occ,7up,Beverages
+rainbow,BEVERAGES,Beverages
+metro,Fresh-Food,Fresh food
+rainbow,ULTRA FRESH,Fresh food
+metro,Frozen-Food,Frozen food
+occ,k&N's,Frozen food
+rainbow,FROZEN FOOD,Frozen food
+metro,Bakery,"Snacks, sweets & bakery"
+occ,Biscuits,"Snacks, sweets & bakery"
+occ,Desserts,"Snacks, sweets & bakery"
+occ,Crisps/Snacks,"Snacks, sweets & bakery"
+occ,Dry Fruits,"Snacks, sweets & bakery"
+rainbow,SWEETS & CONFECTIONERIES,"Snacks, sweets & bakery"
+rainbow,DRY FRUITS,"Snacks, sweets & bakery"
+metro,Health-and-Beauty,Health & beauty
+occ,Personal Care,Health & beauty
+rainbow,HEALTH & BEAUTY,Health & beauty
+rainbow,COSMETICS,Health & beauty
+metro,Household,Household & cleaning
+metro,Laundry-and-Cleaning,Household & cleaning
+occ,Cleaning,Household & cleaning
+occ,Detergents,Household & cleaning
+rainbow,HOUSEHOLD,Household & cleaning
+metro,Baby,Baby
+occ,Baby Care,Baby
+occ,Diapers,Baby
+rainbow,BABY PRODUCTS,Baby
+metro,Home-Appliances,"Home, kitchen & appliances"
+metro,Kitchen,"Home, kitchen & appliances"
+metro,Home-and-Lifestyle,"Home, kitchen & appliances"
+metro,Mobile-and-Tablets,"Home, kitchen & appliances"
+metro,Stationery-and-Arts,"Home, kitchen & appliances"
+rainbow,NON FOOD,"Home, kitchen & appliances"

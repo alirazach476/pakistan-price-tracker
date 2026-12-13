@@ -1,0 +1,22 @@
+name: price_tracker
+version: "1.0"
+profile: price_tracker
+model-paths: [models]
+seed-paths: [seeds]
+test-paths: [tests]
+macro-paths: [macros]
+clean-targets: [target]
+vars:
+  silver_dir: data/silver
+  mapping_dir: mapping
+models:
+  price_tracker:
+    staging:
+      +materialized: view
+      +schema: staging
+    silver:
+      +materialized: table
+      +schema: silver
+    gold:
+      +materialized: table
+      +schema: gold

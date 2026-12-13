@@ -1,0 +1,56 @@
+[server]
+# This computer only, not the local network.
+address = "localhost"
+enableStaticServing = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+font = "Inter, system-ui, sans-serif"
+headingFont = "Inter, system-ui, sans-serif"
+baseFontSize = 14
+baseRadius = "0.5rem"
+showWidgetBorder = true
+metricValueFontSize = "1.5rem"
+
+[[theme.fontFaces]]
+family = "Inter"
+url = "app/static/InterVariable.woff2"
+weight = "100 900"
+style = "normal"
+
+[theme.light]
+primaryColor = "#0b8f68"
+backgroundColor = "#f6f8fa"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f1b2d"
+borderColor = "#e1e6ec"
+dataframeBorderColor = "#e1e6ec"
+dataframeHeaderBackgroundColor = "#f1f4f7"
+
+[theme.light.sidebar]
+backgroundColor = "#082817"
+secondaryBackgroundColor = "#12402a"
+textColor = "#dcece2"
+primaryColor = "#ffbf00"
+borderColor = "#17482f"
+
+[theme.dark]
+primaryColor = "#17a87d"
+backgroundColor = "#0a1220"
+secondaryBackgroundColor = "#111b2e"
+textColor = "#e6ecf4"
+borderColor = "#22304a"
+dataframeBorderColor = "#22304a"
+dataframeHeaderBackgroundColor = "#16233a"
+
+[theme.dark.sidebar]
+backgroundColor = "#061a10"
+secondaryBackgroundColor = "#0f3221"
+textColor = "#cbdfd3"
+primaryColor = "#ffbf00"
+borderColor = "#123524"

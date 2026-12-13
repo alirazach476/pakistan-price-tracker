@@ -1,0 +1,362 @@
+[
+ {
+  "question": "What is the latest national price of sugar?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE item_key = 'sugar'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n)\nSELECT \n    l.max_date AS date,\n    ROUND(AVG(p.price_rs), 2) AS latest_national_price_rs\nFROM prices p\nJOIN latest l\n  ON p.date = l.max_date\nWHERE p.item_key = 'sugar'\n  AND p.source = 'PBS weekly'\n  AND p.price_type = 'avg'\nGROUP BY l.max_date",
+  "error": null,
+  "expected": [
+   "138.89"
+  ]
+ },
+ {
+  "question": "How much is a litre of petrol in the latest week?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND item_key = 'petrol'\n      AND unit = 'l'\n)\nSELECT \n    l.max_date AS date,\n    ROUND(AVG(p.price_rs), 2) AS price_litre_rs\nFROM prices p\nJOIN latest l\n  ON p.date = l.max_date\nWHERE p.source = 'PBS weekly'\n  AND p.price_type = 'avg'\n  AND p.item_key = 'petrol'\n  AND p.unit = 'l'\nGROUP BY l.max_date",
+  "error": null,
+  "expected": [
+   "314.12"
+  ]
+ },
+ {
+  "question": "What does diesel cost in Karachi right now?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND city = 'Karachi'\n      AND item_key = 'diesel'\n)\nSELECT\n    l.max_date AS date,\n    ROUND(AVG(p.price_rs), 2) AS diesel_price_rs\nFROM prices p\nJOIN latest l ON p.date = l.max_date\nWHERE p.source = 'PBS weekly'\n  AND p.price_type = 'avg'\n  AND p.city = 'Karachi'\n  AND p.item_key = 'diesel'\nGROUP BY l.max_date",
+  "error": null,
+  "expected": [
+   "341.35"
+  ]
+ },
+ {
+  "question": "Latest price of a dozen eggs in Lahore?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS latest_date\n    FROM prices\n    WHERE city = 'Lahore'\n      AND item_key = 'eggs'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n)\nSELECT \n    l.latest_date,\n    ROUND(AVG(p.price_rs), 2) AS latest_price_rs\nFROM prices p\nJOIN latest l\n  ON p.date = l.latest_date\nWHERE p.city = 'Lahore'\n  AND p.item_key = 'eggs'\n  AND p.source = 'PBS weekly'\n  AND p.price_type = 'avg'\nGROUP BY l.latest_date",
+  "error": null,
+  "expected": [
+   "320.0"
+  ]
+ },
+ {
+  "question": "How much is one kg of wheat flour in Islamabad this week?",
+  "correct": true,
+  "sql": "SELECT \n    ROUND(AVG(price_rs), 2) AS wheat_flour_price_rs_per_kg\nFROM \n    prices\nWHERE \n    source = 'PBS weekly' \n    AND price_type = 'avg'\n    AND item_key = 'wheat_flour'\n    AND city = 'Islamabad'\n    AND unit = 'kg'\n    AND date = (\n        SELECT MAX(date) \n        FROM prices \n        WHERE \n            source = 'PBS weekly' \n            AND price_type = 'avg'\n            AND item_key = 'wheat_flour'\n            AND city = 'Islamabad'\n            AND unit = 'kg'\n    )",
+  "error": null,
+  "expected": [
+   "180.16"
+  ]
+ },
+ {
+  "question": "What is the current price of chicken in Multan?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE city = 'Multan'\n      AND item_key = 'chicken'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n)\nSELECT\n    latest.max_date AS date,\n    ROUND(AVG(price_rs), 2) AS current_price\nFROM prices\nJOIN latest ON prices.date = latest.max_date\nWHERE city = 'Multan'\n  AND item_key = 'chicken'\n  AND source = 'PBS weekly'\n  AND price_type = 'avg'\nGROUP BY latest.max_date",
+  "error": null,
+  "expected": [
+   "425.0"
+  ]
+ },
+ {
+  "question": "Latest tomato price in Peshawar?",
+  "correct": true,
+  "sql": "SELECT \n    max(date) AS latest_date,\n    round(AVG(price_rs), 2) AS latest_price_rs\nFROM prices\nWHERE city = 'Peshawar'\n  AND item_key = 'tomatoes'\n  AND source = 'PBS weekly'\n  AND price_type = 'avg'\n  AND date = (\n      SELECT max(date)\n      FROM prices\n      WHERE city = 'Peshawar'\n        AND item_key = 'tomatoes'\n        AND source = 'PBS weekly'\n        AND price_type = 'avg'\n  )",
+  "error": null,
+  "expected": [
+   "110.57"
+  ]
+ },
+ {
+  "question": "How much is milk per litre in Quetta in the latest data?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE item_key = 'milk'\n      AND city = 'Quetta'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n)\nSELECT ROUND(AVG(price_rs), 2) AS milk_price_per_litre_rs\nFROM prices\nWHERE item_key = 'milk'\n  AND city = 'Quetta'\n  AND source = 'PBS weekly'\n  AND price_type = 'avg'\n  AND date = (SELECT max_date FROM latest)",
+  "error": null,
+  "expected": [
+   "220.0"
+  ]
+ },
+ {
+  "question": "How much has sugar changed in Lahore since October 2026, in percent?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT date, AVG(price_rs) AS p\n    FROM prices\n    WHERE city = 'Lahore'\n      AND item_key = 'sugar'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date >= DATE '2026-10-01'\n    GROUP BY date\n)\nSELECT\n    MIN(date) AS start_date,\n    ROUND(arg_min(p, date), 2) AS start_price,\n    MAX(date) AS end_date,\n    ROUND(arg_max(p, date), 2) AS end_price,\n    ROUND((arg_max(p, date) / arg_min(p, date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "-3.2"
+  ]
+ },
+ {
+  "question": "By what percent has wheat flour risen nationally since January 2026?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT\n        date,\n        AVG(price_rs) AS p\n    FROM prices\n    WHERE\n        item_key = 'wheat_flour'\n        AND source = 'PBS weekly'\n        AND price_type = 'avg'\n        AND date >= DATE '2026-01-01'\n    GROUP BY date\n)\nSELECT\n    MIN(date) AS start_date,\n    ROUND(arg_min(p, date), 2) AS start_price,\n    MAX(date) AS end_date,\n    ROUND(arg_max(p, date), 2) AS end_price,\n    ROUND((arg_max(p, date) / arg_min(p, date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "45.1"
+  ]
+ },
+ {
+  "question": "Percent change in the national onion price since September 2026?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT date, AVG(price_rs) AS p\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND item_key = 'onions'\n      AND date >= DATE '2026-09-01'\n    GROUP BY date\n)\nSELECT\n    MIN(date) AS start_date,\n    ROUND(ARG_MIN(p, date), 2) AS start_price,\n    MAX(date) AS end_date,\n    ROUND(ARG_MAX(p, date), 2) AS end_price,\n    ROUND((ARG_MAX(p, date) / ARG_MIN(p, date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "-42.8"
+  ]
+ },
+ {
+  "question": "How much has petrol changed in percent since the start of 2026?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT date, AVG(price_rs) AS p\n    FROM prices\n    WHERE item_key = 'petrol'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date >= DATE '2026-01-01'\n    GROUP BY date\n)\nSELECT\n    MIN(s.date) AS start_date,\n    ROUND(arg_min(s.p, s.date), 2) AS start_price,\n    MAX(s.date) AS end_date,\n    ROUND(arg_max(s.p, s.date), 2) AS end_price,\n    ROUND((arg_max(s.p, s.date) / arg_min(s.p, s.date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "23.2"
+  ]
+ },
+ {
+  "question": "What is the percent change in diesel in Lahore since July 2026?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT date, AVG(price_rs) AS p\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND item_key = 'diesel'\n      AND city = 'Lahore'\n      AND date >= DATE '2026-07-01'\n    GROUP BY date\n)\nSELECT\n    MIN(date) AS start_date,\n    ROUND(arg_min(p, date), 2) AS start_price,\n    MAX(date) AS end_date,\n    ROUND(arg_max(p, date), 2) AS end_price,\n    ROUND((arg_max(p, date) / arg_min(p, date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "9.1"
+  ]
+ },
+ {
+  "question": "How has the price of potatoes in Karachi changed since November 2026, in percent?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT date, AVG(price_rs) AS p\n    FROM prices\n    WHERE item_key = 'potatoes'\n      AND city = 'Karachi'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date >= DATE '2026-11-01'\n    GROUP BY date\n)\nSELECT\n    MIN(date) AS start_date,\n    ROUND(arg_min(p, date), 2) AS start_price,\n    MAX(date) AS end_date,\n    ROUND(arg_max(p, date), 2) AS end_price,\n    ROUND((arg_max(p, date) / arg_min(p, date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "5.2"
+  ]
+ },
+ {
+  "question": "Which city has the cheapest tomatoes in the latest week?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE item_key = 'tomatoes'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n),\ncity_prices AS (\n    SELECT\n        city,\n        ROUND(AVG(price_rs), 2) AS avg_price\n    FROM prices, latest\n    WHERE item_key = 'tomatoes'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date = latest.max_date\n    GROUP BY city\n)\nSELECT\n    city AS cheapest_city,\n    avg_price AS price_rs\nFROM city_prices\nORDER BY avg_price\nLIMIT 1",
+  "error": null,
+  "expected": [
+   "Hyderabad"
+  ]
+ },
+ {
+  "question": "Which city has the most expensive tomatoes in the latest week?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND item_key = 'tomatoes'\n),\ncity_prices AS (\n    SELECT p.city,\n           ROUND(AVG(p.price_rs), 2) AS latest_price\n    FROM prices p\n    JOIN latest l ON p.date = l.max_date\n    WHERE p.source = 'PBS weekly'\n      AND p.price_type = 'avg'\n      AND p.item_key = 'tomatoes'\n    GROUP BY p.city\n)\nSELECT city,\n       latest_price\nFROM city_prices\nORDER BY latest_price DESC\nLIMIT 1",
+  "error": null,
+  "expected": [
+   "Islamabad"
+  ]
+ },
+ {
+  "question": "Where is wheat flour cheapest right now?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE item_key = 'wheat_flour'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n),\ncity_prices AS (\n    SELECT\n        city,\n        ROUND(AVG(price_rs), 2) AS price\n    FROM prices, latest\n    WHERE item_key = 'wheat_flour'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date = latest.max_date\n    GROUP BY city\n)\nSELECT\n    city,\n    price AS cheapest_price\nFROM city_prices\nORDER BY price ASC\nLIMIT 1",
+  "error": null,
+  "expected": [
+   "Multan"
+  ]
+ },
+ {
+  "question": "Which city pays the most for milk in the latest data?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE item_key = 'milk'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n),\ncity_prices AS (\n    SELECT\n        city,\n        ROUND(AVG(price_rs), 2) AS price_rs\n    FROM prices, latest\n    WHERE item_key = 'milk'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date = latest.max_date\n    GROUP BY city\n)\nSELECT\n    city,\n    price_rs\nFROM city_prices\nORDER BY price_rs DESC\nLIMIT 1",
+  "error": null,
+  "expected": [
+   "Peshawar"
+  ]
+ },
+ {
+  "question": "Which city has the highest beef price this week?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE item_key = 'beef'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n),\ncity_prices AS (\n    SELECT\n        city,\n        ROUND(AVG(price_rs), 2) AS price_rs\n    FROM prices\n    JOIN latest ON prices.date = latest.max_date\n    WHERE item_key = 'beef'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n    GROUP BY city\n)\nSELECT\n    city,\n    price_rs\nFROM city_prices\nORDER BY price_rs DESC\nLIMIT 1",
+  "error": null,
+  "expected": [
+   "Rawalpindi"
+  ]
+ },
+ {
+  "question": "Where are potatoes cheapest in the latest week?",
+  "correct": true,
+  "sql": "WITH latest AS (\n    SELECT MAX(date) AS max_date\n    FROM prices\n    WHERE source = 'PBS weekly' AND price_type = 'avg' AND item_key = 'potatoes'\n),\ncity_prices AS (\n    SELECT p.city,\n           ROUND(AVG(p.price_rs), 2) AS price\n    FROM prices p\n    JOIN latest l ON p.date = l.max_date\n    WHERE p.source = 'PBS weekly'\n      AND p.price_type = 'avg'\n      AND p.item_key = 'potatoes'\n    GROUP BY p.city\n)\nSELECT city, price\nFROM city_prices\nORDER BY price ASC\nLIMIT 1",
+  "error": null,
+  "expected": [
+   "Bannu"
+  ]
+ },
+ {
+  "question": "What was the highest national weekly price of tomatoes in 2026?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT\n        date,\n        AVG(price_rs) AS p\n    FROM prices\n    WHERE\n        source = 'PBS weekly'\n        AND price_type = 'avg'\n        AND item_key = 'tomatoes'\n        AND date >= DATE '2026-01-01'\n        AND date <= DATE '2026-12-31'\n    GROUP BY date\n)\nSELECT\n    arg_max(p, date) AS date,\n    ROUND(MAX(p), 2) AS highest_price\nFROM s",
+  "error": null,
+  "expected": [
+   "355.73"
+  ]
+ },
+ {
+  "question": "In which week of 2026 was the national price of petrol highest?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT\n        date,\n        AVG(price_rs) AS p\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND item_key = 'petrol'\n      AND date >= DATE '2026-01-01'\n      AND date < DATE '2027-01-01'\n    GROUP BY date\n)\nSELECT\n    date AS week,\n    ROUND(p, 2) AS price\nFROM s\nORDER BY p DESC\nLIMIT 1",
+  "error": null,
+  "expected": [
+   "2026-05-14"
+  ]
+ },
+ {
+  "question": "What was the lowest national weekly price of onions in 2026?",
+  "correct": true,
+  "sql": "WITH daily AS (\n    SELECT\n        date,\n        ROUND(AVG(price_rs), 2) AS avg_price\n    FROM prices\n    WHERE\n        item_key = 'onions'\n        AND source = 'PBS weekly'\n        AND price_type = 'avg'\n        AND EXTRACT(YEAR FROM date) = 2026\n    GROUP BY date\n)\nSELECT\n    date AS lowest_price_date,\n    avg_price AS lowest_price_rs\nFROM daily\nORDER BY avg_price\nLIMIT 1",
+  "error": null,
+  "expected": [
+   "63.1"
+  ]
+ },
+ {
+  "question": "What was the average national price of sugar over all weeks of 2026?",
+  "correct": true,
+  "sql": "WITH weekly AS (\n    SELECT date, AVG(price_rs) AS weekly_price\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND item_key = 'sugar'\n      AND date >= DATE '2026-01-01'\n      AND date <= DATE '2026-12-31'\n    GROUP BY date\n)\nSELECT ROUND(AVG(weekly_price), 2) AS avg_national_price_2026\nFROM weekly",
+  "error": null,
+  "expected": [
+   "147.83"
+  ]
+ },
+ {
+  "question": "What did wheat flour cost on average across cities in January 2015?",
+  "correct": true,
+  "sql": "SELECT ROUND(AVG(price_rs), 2) AS avg_price_rs\nFROM prices\nWHERE item_key = 'wheat_flour'\n  AND source = 'WFP monthly'\n  AND price_type = 'retail'\n  AND date = DATE '2015-01-15'",
+  "error": null,
+  "expected": [
+   "39.66"
+  ]
+ },
+ {
+  "question": "What was the average price of sugar in June 2018?",
+  "correct": true,
+  "sql": "SELECT ROUND(AVG(price_rs), 2) AS avg_price\nFROM prices\nWHERE source = 'WFP monthly'\n  AND price_type = 'retail'\n  AND item_key = 'sugar'\n  AND date = DATE '2018-06-15'",
+  "error": null,
+  "expected": [
+   "54.1"
+  ]
+ },
+ {
+  "question": "How much was a litre of petrol in March 2020?",
+  "correct": true,
+  "sql": "SELECT \n    ROUND(AVG(price_rs), 2) AS price_per_litre\nFROM \n    prices\nWHERE \n    source = 'WFP monthly'\n    AND price_type = 'retail'\n    AND item_key = 'petrol'\n    AND unit = 'l'\n    AND date = DATE '2020-03-15'",
+  "error": null,
+  "expected": [
+   "108.1"
+  ]
+ },
+ {
+  "question": "Average cooking oil price in December 2021?",
+  "correct": true,
+  "sql": "SELECT ROUND(AVG(price_rs), 2) AS avg_cooking_oil_price_rs\nFROM prices\nWHERE source = 'WFP monthly'\n  AND price_type = 'retail'\n  AND item_key = 'cooking_oil'\n  AND date = DATE '2021-12-15'",
+  "error": null,
+  "expected": [
+   "411.48"
+  ]
+ },
+ {
+  "question": "What was basmati rice selling for in Lahore in May 2010?",
+  "correct": true,
+  "sql": "SELECT ROUND(AVG(price_rs), 2) AS price_rs\nFROM prices\nWHERE source = 'WFP monthly'\n  AND price_type = 'retail'\n  AND item_key = 'rice_basmati'\n  AND city = 'Lahore'\n  AND date = DATE '2010-05-15'",
+  "error": null,
+  "expected": [
+   "40.57"
+  ]
+ },
+ {
+  "question": "What was the US dollar rate in January 2015?",
+  "correct": true,
+  "sql": "SELECT ROUND(rate_rs, 2) AS usd_rate_jan_2015\nFROM exchange_rates\nWHERE currency = 'USD' AND date = DATE '2015-01-15'",
+  "error": null,
+  "expected": [
+   "100.83"
+  ]
+ },
+ {
+  "question": "How many rupees was one US dollar in August 2023?",
+  "correct": true,
+  "sql": "SELECT ROUND(rate_rs, 2) AS usd_to_rs\nFROM exchange_rates\nWHERE currency = 'USD' AND date = DATE '2023-08-15'",
+  "error": null,
+  "expected": [
+   "293.45"
+  ]
+ },
+ {
+  "question": "What was the Saudi riyal rate in June 2024?",
+  "correct": true,
+  "sql": "SELECT ROUND(rate_rs, 2) AS rate_rs\nFROM exchange_rates\nWHERE currency = 'SAR'\n  AND date = DATE '2024-06-15'",
+  "error": null,
+  "expected": [
+   "74.24"
+  ]
+ },
+ {
+  "question": "By how many percent did the dollar rise between January 2022 and January 2024?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT\n        date,\n        rate_rs AS p\n    FROM exchange_rates\n    WHERE currency = 'USD'\n      AND date >= DATE '2022-01-01'\n      AND date <= DATE '2024-01-31'\n)\nSELECT\n    MIN(date) AS start_date,\n    ROUND(ARG_MIN(p, date), 2) AS start_rate,\n    MAX(date) AS end_date,\n    ROUND(ARG_MAX(p, date), 2) AS end_rate,\n    ROUND((ARG_MAX(p, date) / ARG_MIN(p, date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "58.9"
+  ]
+ },
+ {
+  "question": "Which item's national price rose the most in percent from the first to the latest week of 2026?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT\n        date,\n        item_key,\n        AVG(price_rs) AS p\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date >= DATE '2026-01-01'\n      AND date <= DATE '2026-12-31'\n    GROUP BY date, item_key\n)\nSELECT\n    item_key,\n    round(arg_min(p, date), 2) AS start_price,\n    round(arg_max(p, date), 2) AS end_price,\n    round((arg_max(p, date) / arg_min(p, date) - 1) * 100, 1) AS percent_change\nFROM s\nGROUP BY item_key\nORDER BY percent_change DESC\nLIMIT 1",
+  "error": null,
+  "expected": [
+   "Tomatoes"
+  ]
+ },
+ {
+  "question": "Which item's national price fell the most in percent from the first to the latest week of 2026?",
+  "correct": true,
+  "sql": "WITH bounds AS (\n    SELECT\n        MIN(date) AS start_date,\n        MAX(date) AS end_date\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date BETWEEN DATE '2026-01-01' AND DATE '2026-12-31'\n),\nstart_prices AS (\n    SELECT\n        item_key,\n        AVG(price_rs) AS start_price\n    FROM prices, bounds\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date = bounds.start_date\n    GROUP BY item_key\n),\nend_prices AS (\n    SELECT\n        item_key,\n        AVG(price_rs) AS end_price\n    FROM prices, bounds\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date = bounds.end_date\n    GROUP BY item_key\n),\nchanges AS (\n    SELECT\n        sp.item_key,\n        b.start_date,\n        ROUND(sp.start_price, 2) AS start_price,\n        b.end_date,\n        ROUND(ep.end_price, 2) AS end_price,\n        ROUND((ep.end_price / sp.start_price - 1) * 100, 1) AS percent_change\n    FROM start_prices sp\n    JOIN end_prices ep USING (item_key)\n    CROSS JOIN bounds b\n)\nSELECT\n    i.item AS item_name,\n    c.item_key,\n    c.start_date,\n    c.start_price,\n    c.end_date,\n    c.end_price,\n    c.percent_change\nFROM changes c\nJOIN (SELECT DISTINCT item_key, item FROM prices WHERE source = 'PBS weekly' AND price_type = 'avg') i\n  ON i.item_key = c.item_key\nORDER BY c.percent_change ASC\nLIMIT 1",
+  "error": null,
+  "expected": [
+   "Sugar (refined)"
+  ]
+ },
+ {
+  "question": "How many cities does the weekly data cover?",
+  "correct": true,
+  "sql": "SELECT COUNT(DISTINCT city) AS city_count\nFROM prices\nWHERE source = 'PBS weekly'",
+  "error": null,
+  "expected": [
+   "17"
+  ]
+ },
+ {
+  "question": "How much has sugar risen in Lahore since October 2026?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT\n        date,\n        AVG(price_rs) AS p\n    FROM prices\n    WHERE\n        source = 'PBS weekly'\n        AND price_type = 'avg'\n        AND item_key = 'sugar'\n        AND city = 'Lahore'\n        AND date >= DATE '2026-10-01'\n    GROUP BY date\n)\nSELECT\n    MIN(date) AS start_date,\n    ROUND(arg_min(p, date), 2) AS start_price,\n    MAX(date) AS end_date,\n    ROUND(arg_max(p, date), 2) AS end_price,\n    ROUND((arg_max(p, date) / arg_min(p, date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "-3.2"
+  ]
+ },
+ {
+  "question": "How much has flour gone up in Karachi since June 2026?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT date, AVG(price_rs) AS p\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND city = 'Karachi'\n      AND item_key = 'wheat_flour'\n      AND date >= DATE '2026-06-01'\n    GROUP BY date\n)\nSELECT\n    MIN(date) AS start_date,\n    ROUND(arg_min(p, date), 2) AS start_price,\n    MAX(date) AS end_date,\n    ROUND(arg_max(p, date), 2) AS end_price,\n    ROUND((arg_max(p, date) / arg_min(p, date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "32.3"
+  ]
+ },
+ {
+  "question": "Has cooking oil become more expensive since August 2026? By what percent?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT date, AVG(price_rs) AS p\n    FROM prices\n    WHERE item_key = 'cooking_oil'\n      AND source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND date >= DATE '2026-08-01'\n    GROUP BY date\n)\nSELECT \n    MIN(date) AS start_date,\n    ROUND(arg_min(p, date), 2) AS start_price,\n    MAX(date) AS end_date,\n    ROUND(arg_max(p, date), 2) AS end_price,\n    ROUND((arg_max(p, date) / arg_min(p, date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "1.8"
+  ]
+ },
+ {
+  "question": "How much did eggs increase in Multan since September 2026?",
+  "correct": true,
+  "sql": "WITH s AS (\n    SELECT\n        date,\n        AVG(price_rs) AS p\n    FROM prices\n    WHERE source = 'PBS weekly'\n      AND price_type = 'avg'\n      AND city = 'Multan'\n      AND item_key = 'eggs'\n      AND date >= DATE '2026-09-01'\n    GROUP BY date\n)\nSELECT\n    MIN(s.date) AS start_date,\n    ROUND(ARG_MIN(s.p, s.date), 2) AS start_price,\n    MAX(s.date) AS end_date,\n    ROUND(ARG_MAX(s.p, s.date), 2) AS end_price,\n    ROUND((ARG_MAX(s.p, s.date) / ARG_MIN(s.p, s.date) - 1) * 100, 1) AS percent_change\nFROM s",
+  "error": null,
+  "expected": [
+   "38.5"
+  ]
+ }
+]

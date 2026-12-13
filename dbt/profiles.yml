@@ -1,0 +1,13 @@
+# Run from the project folder, so the relative paths resolve.
+price_tracker:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: data/warehouse/prices.duckdb
+      threads: 4
+    # Cloud warehouse: set MOTHERDUCK_TOKEN in the shell, then add --target motherduck.
+    motherduck:
+      type: duckdb
+      path: "md:pakistan_prices"
+      threads: 4

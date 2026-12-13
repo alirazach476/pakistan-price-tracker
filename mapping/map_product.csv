@@ -1,0 +1,305 @@
+source,source_product_name,item_key,pack_size,unit,like_for_like
+pbs_spi,Wheat Flour Bag,wheat_flour,20,kg,yes
+pbs_spi,Rice Basmati Broken (Average Quality),rice_basmati,1,kg,yes
+pbs_spi,Rice IRRI-6/9 (Sindh/Punjab),rice_irri,1,kg,yes
+pbs_spi,Sugar Refined,sugar,1,kg,yes
+pbs_spi,Salt Powdered (NATIONAL/SHAN) 800 gm Packet,salt,0.8,kg,yes
+pbs_spi,Bread plain (Small Size),bread,1,each,yes
+pbs_spi,"Cooking Oil DALDA or Other Similar Brand (SN), 5 Litre Tin",cooking_oil,5,l,yes
+pbs_spi,Vegetable Ghee DALDA/HABIB 2.5 kg Tin,ghee,2.5,kg,yes
+pbs_spi,Vegetable Ghee DALDA/HABIB or Other superior Quality 1 kg Pouch,ghee,1,kg,yes
+pbs_spi,Milk fresh (Un-boiled),milk,1,l,yes
+pbs_spi,Eggs Hen (Farm),eggs,1,dozen,yes
+pbs_spi,Chicken Farm Broiler (Live),chicken,1,kg,yes
+pbs_spi,Beef with Bone (Average Quality),beef,1,kg,yes
+pbs_spi,Tomatoes,tomatoes,1,kg,yes
+pbs_spi,Onions,onions,1,kg,yes
+pbs_spi,Potatoes,potatoes,1,kg,yes
+pbs_spi,Garlic (Lehsun),garlic,1,kg,yes
+pbs_spi,Pulse Masoor (Washed),daal_masoor,1,kg,yes
+pbs_spi,Pulse Gram,daal_chana,1,kg,yes
+pbs_spi,Pulse Moong (Washed),daal_moong,1,kg,yes
+pbs_spi,Pulse Mash (Washed),daal_mash,1,kg,yes
+pbs_spi,Tea Lipton Yellow Label 190 gm Packet,tea,0.19,kg,yes
+pbs_spi,Petrol Super,petrol,1,l,yes
+pbs_spi,Hi-Speed Diesel,diesel,1,l,yes
+pbs_spi,LPG 11.67 kg Cylinder,lpg,11.67,kg,yes
+metro,FINE LIFE WHITE SUGAR 1KG,sugar,1,kg,yes
+metro,White Sugar per 500GM,sugar,0.5,kg,yes
+metro,Punjab Atta No.1 15 Kg,wheat_flour,15,kg,no
+metro,Metro Chef Flour Chakki 5KG,wheat_flour,5,kg,no
+metro,Metro Chef Super Kernel Basmati Rice Whole 1KG,rice_basmati,1,kg,no
+metro,Dalda Cooking Oil 5LTR,cooking_oil,5,l,yes
+metro,Dalda Banaspati Ghee 2.5KG,ghee,2.5,kg,yes
+metro,Dalda Banaspati Ghee 1 KG,ghee,1,kg,yes
+metro,Shan Iodized Salt 800 GM,salt,0.8,kg,yes
+metro,Lipton Yellow Label 170G,tea,0.17,kg,no
+metro,Nestle Milkpak 1000ML,milk,1,l,no
+metro,Menu Eggs 12,eggs,1,dozen,yes
+metro,Ok Eggs White - North x 12,eggs,1,dozen,yes
+metro,Bunny White Bread Small 340 GM,bread,1,each,yes
+metro,Whole Chicken Without Neck and Giblet Per Kg,chicken,1,kg,no
+metro,Beef Boti Boneless Per 250gm,beef,0.25,kg,no
+metro,Tomatoes Per 250GM,tomatoes,0.25,kg,yes
+metro,Garlic Desi Per 250GM,garlic,0.25,kg,yes
+metro,Ok Daal Chana Whole 1KG,daal_chana,1,kg,yes
+metro,Ok Daal Masoor Washed Whole 1KG,daal_masoor,1,kg,yes
+metro,Ok Daal Mong Washed Whole 1KG,daal_moong,1,kg,yes
+metro,Ok Daal Mash Washed Whole 1KG,daal_mash,1,kg,yes
+wfp_hdx,"Rice (basmati, broken)",rice_basmati,1,kg,no
+wfp_hdx,Wheat flour,wheat_flour,1,kg,no
+wfp_hdx,Rice (coarse),rice_irri,1,kg,no
+wfp_hdx,Poultry,chicken,1,kg,no
+wfp_hdx,Sugar,sugar,1,kg,no
+wfp_hdx,Oil (cooking),cooking_oil,1,l,no
+wfp_hdx,Ghee (artificial),ghee,1,kg,no
+wfp_hdx,Fuel (diesel),diesel,1,l,no
+wfp_hdx,Fuel (petrol-gasoline),petrol,1,l,no
+wfp_hdx,Beans(mash),daal_mash,1,kg,no
+wfp_hdx,Lentils (masur),daal_masoor,1,kg,no
+wfp_hdx,Lentils (moong),daal_moong,1,kg,no
+wfp_hdx,Lentils (gram),daal_chana,1,kg,no
+wfp_hdx,Eggs,eggs,1,dozen,no
+wfp_hdx,Milk,milk,1,l,no
+wfp_hdx,Salt,salt,1,kg,no
+metro,Ashrafi Chakki Atta 10KG,wheat_flour,10.0,kg,no
+metro,Basmati Steam Rice Kaalar 5 KG 1121,rice_basmati,5.0,kg,no
+metro,Beef Loaf (Boneless) Per 250GM,beef,0.25,kg,no
+metro,Bunny Large Milky Bread 725 GM,bread,1.0,each,no
+metro,Bunny Small Milky Bread 340GM,bread,1.0,each,no
+metro,Bunnys Plain Bread Large,bread,1.0,each,no
+metro,Chicken Boneless Handi Cut (Cubes) Per 250GM,chicken,0.25,kg,no
+metro,Chicken Karahi Cut Per 250gm,chicken,0.25,kg,no
+metro,Daal Masoor Big Desi Per KG,daal_masoor,1.0,kg,no
+metro,Dalda Banaspati Ghee 1KG x 5,ghee,5.0,kg,no
+metro,Dalda Banspati Ghee 5 KG,ghee,5.0,kg,no
+metro,Dalda Cooking Oil 1L x5,cooking_oil,5.0,l,no
+metro,Dalda Cooking Oil 1LTR,cooking_oil,1.0,l,no
+metro,Dalda Cooking Oil 2.5L,cooking_oil,2.5,l,no
+metro,Dalda Cooking Oil 4.5 Litre,cooking_oil,4.5,l,no
+metro,Dalda Cooking Oil Bottle 3LTR,cooking_oil,3.0,l,no
+metro,Dawn Bread Milky Large 725 GM,bread,1.0,each,no
+metro,Dayfresh Milk 1000ML,milk,1.0,l,no
+metro,Dayfresh Milk 1000ML x 12,milk,12.0,l,no
+metro,EVA Cooking Oil Tin 16L,cooking_oil,16.0,l,no
+metro,Eva Banaspati Ghee 1KG X 5,ghee,5.0,kg,no
+metro,Eva Cooking Oil 1L X5,cooking_oil,5.0,l,no
+metro,Eva Cooking Oil 1LTR X 5 (Stand-up Pouch),cooking_oil,5.0,l,no
+metro,Eva Cooking Oil 3LTR,cooking_oil,3.0,l,no
+metro,Eva Cooking Oil Bottle 5LTR,cooking_oil,5.0,l,no
+metro,Eva Cooking Oil Stand up 1L,cooking_oil,1.0,l,no
+metro,FINE LIFE WHITE SUGAR 2KG,sugar,2.0,kg,no
+metro,Falak Daily Basmati Rice 5 Kg,rice_basmati,5.0,kg,no
+metro,Fine Life Milky Bread Small,bread,1.0,each,no
+metro,Fine Life Plain Bread Small,bread,1.0,each,no
+metro,Florio Fine Atta 5KG,wheat_flour,5.0,kg,no
+metro,Ghiza Riwayati Atta 5Kg,wheat_flour,5.0,kg,no
+metro,Ghiza Super Fine Atta 10Kg,wheat_flour,10.0,kg,no
+metro,Good Milk 1000ML,milk,1.0,l,no
+metro,Good Milk 1000ML X 12,milk,12.0,l,no
+metro,Guard Awami Basmati Rice 5KG,rice_basmati,5.0,kg,no
+metro,Guard Tibar Basmati Rice 5 KG,rice_basmati,5.0,kg,no
+metro,Guard Ultimate Basmati Rice 5 KG,rice_basmati,5.0,kg,no
+metro,HABIB BANASPATI GHEE 1KG X5,ghee,5.0,kg,no
+metro,HABIB COOKING OIL 1L X5,cooking_oil,5.0,l,no
+metro,Habib Banaspati Ghee 1KG,ghee,1.0,kg,no
+metro,Habib Cooking Oil 1LTR,cooking_oil,1.0,l,no
+metro,Kalaar Rice Super Basmati 5KG,rice_basmati,5.0,kg,no
+metro,Kausar Banaspati Ghee 1KG,ghee,1.0,kg,no
+metro,Kausar Banaspati Ghee 1KG x5,ghee,5.0,kg,no
+metro,Kausar Cooking Oil 1 LTR X 5,cooking_oil,5.0,l,no
+metro,Khyber Basmati Rice 5 KG,rice_basmati,5.0,kg,no
+metro,Kisan Banaspati Ghee 1kg,ghee,1.0,kg,no
+metro,Kisan Cooking Oil Bottle 5L,cooking_oil,5.0,l,no
+metro,Lipton Yellow Label 85G,tea,0.085,kg,no
+metro,Lipton Yellow Label Black Tea Danedar Jar 475GM,tea,0.475,kg,no
+metro,Lipton Yellow Label Danedar 900GM,tea,0.9,kg,no
+metro,Lipton Yellow Label Tea 1.75 Kg,tea,1.75,kg,no
+metro,Lipton Yellow Label Tea 12GM,tea,0.012,kg,no
+metro,MEZAN BANASPATI GHEE 1KG X5,ghee,5.0,kg,no
+metro,MEZAN COOKING OIL 1L X5,cooking_oil,5.0,l,no
+metro,MEZAN Cooking Oil Stand-up 1LTR X5,cooking_oil,5.0,l,no
+metro,Metro Chef Daal Channa Whole 1KG,daal_chana,1.0,kg,no
+metro,Metro Chef Iodized Salt 800GM,salt,0.8,kg,no
+metro,Metro Chef Milky Bread,bread,1.0,each,no
+metro,Metro Chef Plain Bread Large,bread,1.0,each,no
+metro,Metro Chef Super Kernel Basmati Rice Whole 5KG,rice_basmati,5.0,kg,no
+metro,Mezan Cooking Oil 1Litre,cooking_oil,1.0,l,no
+metro,Mughal Pure Basmati Rice 5KG,rice_basmati,5.0,kg,no
+metro,Mughal Super Kernel Basmati Rice 5 KG,rice_basmati,5.0,kg,no
+metro,NATURELLE Banaspati Ghee 1KG x5,ghee,5.0,kg,no
+metro,NATURELLE Cooking Oil 1L X5,cooking_oil,5.0,l,no
+metro,NL Daal Chana 1KG,daal_chana,1.0,kg,no
+metro,NL Daal Chana Bold 1 KG,daal_chana,1.0,kg,no
+metro,NL Daal Mash Washed 1 KG,daal_mash,1.0,kg,no
+metro,NL Daal Moong Washed 1 KG,daal_moong,1.0,kg,no
+metro,National Iodized Salt 800GM,salt,0.8,kg,no
+metro,National Iodized Table Salt 80GM,salt,0.08,kg,no
+metro,Naturelle Cooking Oil Bottle 4.5L,cooking_oil,4.5,l,no
+metro,Nestle Milkpak 1000ML x12,milk,12.0,l,no
+metro,OK DAAL CHANA 1KG,daal_chana,1.0,kg,no
+metro,Ok Cooking Oil (North) 1L,cooking_oil,1.0,l,no
+metro,Ok Cooking Oil (North) 1L x 5,cooking_oil,5.0,l,no
+metro,Ok Daal Moong Washed 1KG,daal_moong,1.0,kg,no
+metro,Ok Eggs White - North x 30,eggs,2.5,dozen,no
+metro,Ok Masoor Daal Washed Whole 1KG,daal_masoor,1.0,kg,no
+metro,Olpers Milk 1000ML,milk,1.0,l,no
+metro,SOYA SUPREME COOKING OIL 1L X5,cooking_oil,5.0,l,no
+metro,SUNRIDGE Fortified Chakki Atta 5KG,wheat_flour,5.0,kg,no
+metro,Seasons Banaspati Ghee 1KG X5,ghee,5.0,kg,no
+metro,Seasons Cooking Oil 1L x5,cooking_oil,5.0,l,no
+metro,Seasons Cooking Oil Plus 1L (Pack of 5),cooking_oil,5.0,l,no
+metro,Shahtaj Banaspati Ghee 1KG x 5,ghee,5.0,kg,no
+metro,Shahtaj Banaspati Ghee 1Kg,ghee,1.0,kg,no
+metro,Shahtaj Cooking Oil 1L x 5,cooking_oil,5.0,l,no
+metro,Shahtaj Cooking Oil 1L x 5 Standup Pouch,cooking_oil,5.0,l,no
+metro,Shahtaj Cooking Oil Stand Up 1 Litre,cooking_oil,1.0,l,no
+metro,Soya Supreme Cooking Oil 3L,cooking_oil,3.0,l,no
+metro,Sufi Banaspati Gee 1KG x 16,ghee,16.0,kg,no
+metro,Sufi Banaspati Ghee 1 KG,ghee,1.0,kg,no
+metro,Sufi Banaspati Ghee 16KG,ghee,16.0,kg,no
+metro,Sufi Banaspati Ghee 1KG x 5,ghee,5.0,kg,no
+metro,Sufi Banaspati Ghee 2.5 KG,ghee,2.5,kg,no
+metro,Sultan Cooking Oil 1L x 5,cooking_oil,5.0,l,no
+metro,Sunridge Super White Atta 5KG,wheat_flour,5.0,kg,no
+metro,Super Guard Kernel Basmati Rice 5 KG,rice_basmati,5.0,kg,no
+metro,Supreme Black Tea Leaf 430GM CP,tea,0.43,kg,no
+metro,Supreme Black Tea Leaf 900GM CP,tea,0.9,kg,no
+metro,Supreme Brooke Bond Black Tea Leaf 1.75Kg,tea,1.75,kg,no
+metro,Supreme Guard Basmati Rice 5 KG,rice_basmati,5.0,kg,no
+metro,Tapal Danedar Black Tea 1600GM,tea,1.6,kg,no
+metro,Tapal Danedar Black Tea 350GM,tea,0.35,kg,no
+metro,Tapal Danedar Black Tea 430GM,tea,0.43,kg,no
+metro,Tapal Danedar Black Tea 900GM,tea,0.9,kg,no
+metro,Tapal Danedar Black Tea Leaves 450GM,tea,0.45,kg,no
+metro,Tapal Danedar Hard Pack 190GM,tea,0.19,kg,no
+metro,Tapal Family Mixture Black Tea 1650GM,tea,1.65,kg,no
+metro,Tapal Tezdum Tea Pouch 1.6KG,tea,1.6,kg,no
+metro,Tullo Banaspati Ghee 1KG X5,ghee,5.0,kg,no
+metro,Tullo Cooking Oil 1LTR X 5,cooking_oil,5.0,l,no
+metro,Vital Tea Leaves 1600GM,tea,1.6,kg,no
+metro,Vital Tea Leaves 430GM,tea,0.43,kg,no
+metro,Vital Tea Leaves 900GM,tea,0.9,kg,no
+metro,Vital Tea Leaves 95gm,tea,0.095,kg,no
+metro,Vital Tea Leaves Hard Pack 170GM,tea,0.17,kg,no
+metro,Vital Tea Leaves Jar 440GM,tea,0.44,kg,no
+metro,Vital Tea Leaves Tin Pack 375gm,tea,0.375,kg,no
+metro,Wahdat Protein White Eggs 12,eggs,1.0,dozen,no
+metro,Yadgar Atta 10 Kg,wheat_flour,10.0,kg,no
+metro,Yadgar Atta 15 KG,wheat_flour,15.0,kg,no
+rainbow,Bread & Beyond Bread Country White 350Gm,bread,1.0,each,no
+rainbow,Bread & Beyond Bread Country White 725Gm,bread,1.0,each,no
+rainbow,Bread & Beyond Milky Bread 350Gm,bread,1.0,each,no
+rainbow,Bread & Beyond Milky Bread 725Gm,bread,1.0,each,no
+rainbow,Canolive Banaspati Ghee 1Kg Pb,ghee,1.0,kg,no
+rainbow,Dal Moong Chilka Premium 1Kg,daal_moong,1.0,kg,no
+rainbow,Dalda Banaspati 1Kg Pb,ghee,1.0,kg,no
+rainbow,Dalda Banaspati Tin 2.5Kg,ghee,2.5,kg,no
+rainbow,Dalda Banaspati Tin 5Kg,ghee,5.0,kg,no
+rainbow,Dalda Cooking Oil 1Ltr Noz,cooking_oil,1.0,l,no
+rainbow,Dalda Cooking Oil 3Ltr Bottle,cooking_oil,3.0,l,no
+rainbow,Dalda Cooking Oil 4.5Ltr Bottle,cooking_oil,4.5,l,no
+rainbow,Dalda Cooking Oil Can 10Ltr,cooking_oil,10.0,l,no
+rainbow,Dalda Cooking Oil Can 5Ltr,cooking_oil,5.0,l,no
+rainbow,Dalda Cooking Oil Pb 1Ltr,cooking_oil,1.0,l,no
+rainbow,Dalda Cooking Oil Tin 5Ltr,cooking_oil,5.0,l,no
+rainbow,Dastak Banaspati Pb 1Kg,ghee,1.0,kg,no
+rainbow,Dawn Bread Milky Large,bread,1.0,each,no
+rainbow,Dawn Bread Milky Small,bread,1.0,each,no
+rainbow,Dawn Bread White Large,bread,1.0,each,no
+rainbow,Dawn Bread White Small,bread,1.0,each,no
+rainbow,Falak Daily Basmati Rice 1Kg,rice_basmati,1.0,kg,no
+rainbow,Falak Extreme Basmati Rice 1Kg,rice_basmati,1.0,kg,no
+rainbow,Falak Extreme Basmati Rice 5Kg,rice_basmati,5.0,kg,no
+rainbow,Falak Premium Super/K Basmati Rice 1Kg,rice_basmati,1.0,kg,no
+rainbow,Falak Premium Super/K Basmati Rice 5Kg,rice_basmati,5.0,kg,no
+rainbow,Falak Select Super Basmati Rice 1Kg,rice_basmati,1.0,kg,no
+rainbow,Falak Select Super Basmati Rice 5Kg,rice_basmati,5.0,kg,no
+rainbow,Farm Fresh Egg Classic 12Pcs,eggs,1.0,dozen,no
+rainbow,Farm Fresh Egg Classic Tray 30Pcs,eggs,2.5,dozen,no
+rainbow,Fresh Beef Boneless Per Kg,beef,1.0,kg,no
+rainbow,Fresh Beef With Bone Per Kg,beef,1.0,kg,yes
+rainbow,Fresh Chicken Boneless Per Kg,chicken,1.0,kg,no
+rainbow,Fresh Chicken Whole Per Kg,chicken,1.0,kg,no
+rainbow,Fresh Garlic China / Lahsan China Per Kg,garlic,1.0,kg,no
+rainbow,Fresh Garlic Desi / Lahsan Desi Per Kg,garlic,1.0,kg,yes
+rainbow,Fresh Garlic Wash / Lahsan Per Kg,garlic,1.0,kg,no
+rainbow,Fresh Onion Red / Lal Piyaz Per Kg,onions,1.0,kg,yes
+rainbow,Fresh Potatoes / Aalu Per Kg,potatoes,1.0,kg,yes
+rainbow,Fresh Tomato / Tamatar Per Kg,tomatoes,1.0,kg,yes
+rainbow,Ghiza Chakki Atta 5Kg,wheat_flour,5.0,kg,no
+rainbow,Ghiza Fortified Khalis Atta 5Kg,wheat_flour,5.0,kg,no
+rainbow,Ghiza Riwayati Fine Atta 5Kg,wheat_flour,5.0,kg,no
+rainbow,Good Milk 1Ltr,milk,1.0,l,no
+rainbow,Guard Super Basmati Rice 10Kg,rice_basmati,10.0,kg,no
+rainbow,Guard Super Kernel Basmati Rice 5Kg,rice_basmati,5.0,kg,no
+rainbow,Guard Supreme Basmati Rice 1Kg,rice_basmati,1.0,kg,no
+rainbow,Guard Supreme Basmati Rice 2Kg,rice_basmati,2.0,kg,no
+rainbow,Guard Supreme Basmati Rice 5Kg,rice_basmati,5.0,kg,no
+rainbow,Guard Tibar Basmati Rice 1Kg,rice_basmati,1.0,kg,no
+rainbow,Guard Tibar Basmati Rice 2Kg,rice_basmati,2.0,kg,no
+rainbow,Guard Tibar Basmati Rice 5Kg,rice_basmati,5.0,kg,no
+rainbow,Kashmir Banaspati Bkt 2.5Kg Bkt,ghee,2.5,kg,no
+rainbow,Kashmir Banaspati Bkt 5Kg,ghee,5.0,kg,no
+rainbow,Kashmir Banaspati Pb 1Kg,ghee,1.0,kg,no
+rainbow,Kashmir Cooking Oil Premium Gold Noz 1Ltr,cooking_oil,1.0,l,no
+rainbow,Kausar Banaspati Pb 1Kg Pb,ghee,1.0,kg,no
+rainbow,Kausar Cooking Oil Bottle 3Ltr,cooking_oil,3.0,l,no
+rainbow,Kausar Cooking Oil Bottle 5Ltr,cooking_oil,5.0,l,no
+rainbow,Kausar Cooking Oil Pb 1Ltr Pb,cooking_oil,1.0,l,no
+rainbow,Manpasand Banaspati Pb 900Gm,ghee,0.9,kg,no
+rainbow,Manpasand Cooking Oil Special Pb 900Ml,cooking_oil,0.9,l,no
+rainbow,Mehran Iodized Salt 800Gm,salt,0.8,kg,no
+rainbow,Mehran Refined Iodized Salt 800Gm,salt,0.8,kg,no
+rainbow,Mezan Banaspati Pb 1 Kg Pb,ghee,1.0,kg,no
+rainbow,Mezan Cooking Oil Pb 1Ltr,cooking_oil,1.0,l,no
+rainbow,Mezan Royal Cooking Oil Noz 1Ltr,cooking_oil,1.0,l,no
+rainbow,National Iodized Salt 800Gm,salt,0.8,kg,no
+rainbow,National Iodized Salt Refined 800Gm,salt,0.8,kg,no
+rainbow,Planta Cooking Oil Pb 1Ltr Pb,cooking_oil,1.0,l,no
+rainbow,Punjab Atta Gold 5Kg,wheat_flour,5.0,kg,no
+rainbow,Punjab Atta Mild Fine 5Kg,wheat_flour,5.0,kg,no
+rainbow,Punjab Atta No.1 15Kg,wheat_flour,15.0,kg,no
+rainbow,Punjab Atta No.1 5Kg,wheat_flour,5.0,kg,no
+rainbow,Rainbow Dal Channa Bareek Premium 1Kg,daal_chana,1.0,kg,no
+rainbow,Rainbow Dal Mash Chilka Premium 1Kg,daal_mash,1.0,kg,no
+rainbow,Rainbow Dal Mash Wash Premium 1Kg,daal_mash,1.0,kg,no
+rainbow,Rainbow Dal Mash Whole Premium 1Kg,daal_mash,1.0,kg,no
+rainbow,Rainbow Dal Masoor Red Bareek Premium 1Kg,daal_masoor,1.0,kg,no
+rainbow,Rainbow Dal Masoor Red Moti Premium 1Kg,daal_masoor,1.0,kg,no
+rainbow,Rainbow Dal Moong Wash Premium 1Kg,daal_moong,1.0,kg,no
+rainbow,Rainbow Sugar 1Kg,sugar,1.0,kg,no
+rainbow,Seasons Cooking Oil Bottle 3Ltr,cooking_oil,3.0,l,no
+rainbow,Shafaq Banaspati Ghee Premium Pb 1Kg,ghee,1.0,kg,no
+rainbow,Shafaq Cooking Oil Pb 1Ltr,cooking_oil,1.0,l,no
+rainbow,Shahtaj Banaspati Ghee Pb 1Kg,ghee,1.0,kg,no
+rainbow,Shahtaj Cooking Oil Bottle 3Ltr,cooking_oil,3.0,l,no
+rainbow,Shahtaj Cooking Oil Bottle 5Ltr,cooking_oil,5.0,l,no
+rainbow,Shahtaj Cooking Oil Noz 1Ltr,cooking_oil,1.0,l,no
+rainbow,Shahtaj Cooking Oil Pb 1Ltr,cooking_oil,1.0,l,no
+rainbow,Shan Iodized Salt 800Gm,salt,0.8,kg,no
+rainbow,Shan Salt Iodized Refined 800Gm,salt,0.8,kg,no
+rainbow,Sufi Banaspati Pb 1Kg,ghee,1.0,kg,no
+rainbow,Sufi Canola Cooking Oil 1.8Ltr,cooking_oil,1.8,l,no
+rainbow,Sufi Canola Cooking Oil Bottle 750Ml Bottle,cooking_oil,0.75,l,no
+rainbow,Sufi Sunflower Cooking Oil Bottle 750Ml,cooking_oil,0.75,l,no
+rainbow,Sunny Atta Super White 5Kg,wheat_flour,5.0,kg,no
+rainbow,Tapal Danedar Tea 1650Gm,tea,1.65,kg,no
+rainbow,Tapal Danedar Tea 170Gm,tea,0.17,kg,no
+rainbow,Tapal Danedar Tea 350Gm Tin,tea,0.35,kg,no
+rainbow,Tapal Danedar Tea 85Gm,tea,0.085,kg,no
+rainbow,Tapal Danedar Tea 900Gm,tea,0.9,kg,no
+rainbow,Tapal Family Mixture Tea 170Gm,tea,0.17,kg,no
+rainbow,Tapal Family Mixture Tea 85Gm,tea,0.085,kg,no
+rainbow,Tapal Family Mixture Tea 900Gm,tea,0.9,kg,no
+rainbow,Tapal Tezdum Tea 170Gm,tea,0.17,kg,no
+rainbow,Tapal Tezdum Tea 85Gm,tea,0.085,kg,no
+rainbow,Tapal Tezdum Tea 900Gm,tea,0.9,kg,no
+rainbow,Tullo Banaspati Pb 1Kg Pb,ghee,1.0,kg,no
+rainbow,Tullo Cooking Oil Pb 1Ltr Pb,cooking_oil,1.0,l,no
+rainbow,Vital Tea 170Gm,tea,0.17,kg,no
+rainbow,Youngs Orla Cooking Oil Bottle 3Ltr,cooking_oil,3.0,l,no
+rainbow,Youngs Orla Cooking Oil Bottle 5Ltr,cooking_oil,5.0,l,no
+rainbow,Youngs Orla Cooking Oil Noz 1Ltr,cooking_oil,1.0,l,no
+rainbow,Youngs Orla Cooking Oil Pb 1Ltr,cooking_oil,1.0,l,no
+rainbow,Zauq Banaspati Ghee 1Kg,ghee,1.0,kg,no

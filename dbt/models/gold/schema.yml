@@ -1,0 +1,112 @@
+version: 2
+models:
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests: [not_null, unique]
+      - name: date
+        data_tests: [not_null, unique]
+  - name: dim_item
+    columns:
+      - name: item_key
+        data_tests: [not_null, unique]
+      - name: standard_unit
+        data_tests: [not_null]
+  - name: dim_city
+    columns:
+      - name: city_key
+        data_tests: [not_null, unique]
+      - name: province
+        data_tests: [not_null]
+  - name: dim_source
+    columns:
+      - name: source_key
+        data_tests: [not_null, unique]
+      - name: source_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [official, store]
+  - name: map_product
+    columns:
+      - name: item_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_item')
+                field: item_key
+      - name: pack_size
+        data_tests: [not_null, positive]
+  - name: fact_price
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: item_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_item')
+                field: item_key
+      - name: city_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_city')
+                field: city_key
+      - name: source_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_source')
+                field: source_key
+      - name: price
+        data_tests: [not_null, positive]
+      - name: unit_price_per_kg_or_l
+        data_tests: [not_null, positive]
+  - name: fact_fuel_price
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: fuel_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_item')
+                field: item_key
+      - name: city_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_city')
+                field: city_key
+      - name: price_per_unit
+        data_tests: [not_null, positive]
+  - name: fact_fx_rate
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: currency
+        data_tests: [not_null]
+      - name: average_rate
+        data_tests: [not_null, positive]

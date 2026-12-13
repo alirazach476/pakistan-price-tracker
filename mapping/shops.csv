@@ -1,0 +1,41 @@
+platform,shop,shop_type,access
+metro,Metro,Grocery,collected
+rainbow,Rainbow Cash & Carry,Grocery,collected
+occ,Online Cash & Carry,Grocery,collected
+kandns,K&N's,Grocery,collected
+baba,Baba,Bakery,collected
+bundukhan,Bundu Khan Sweets,Bakery,collected
+chashni,Chashni,Bakery,collected
+layers,Layers,Bakery,collected
+malmo,Malmo,Bakery,collected
+shezan,Shezan Bakers,Bakery,collected
+tehzeeb,Tehzeeb,Bakery,collected
+dwatson,D. Watson,Pharmacy,collected
+dawaai,Dawaai,Pharmacy,collected
+dvago,Dvago,Pharmacy,saved by hand
+servaid,Servaid,Pharmacy,saved by hand
+vegas,Vegas,Cosmetics,collected
+cosmeticstore,Cosmetic Store,Cosmetics,collected
+tayyabstore,Tayyab Store,Cosmetics,collected
+myperfume,MyPerfume,Perfume,collected
+scentnblush,Scent n Blush,Perfume,collected
+priceoye,PriceOye,Mobiles & electronics,collected
+alfatah,Al-Fatah,Home appliances,saved by hand
+digilog,Digilog,Electronic parts,saved by hand
+electrobes,Electrobes,Electronic parts,saved by hand
+clopal,Clopal,Electrical,saved by hand
+ecolux,Ecolux,Electrical,collected
+zamzam,Zam Zam Store,Electrical,saved by hand
+houseoftools,House of Tools,Tools,collected
+thetoolsstore,The Tools Store,Tools,collected
+ingcotool,Ingco Tool,Tools,collected
+esupplier,eSupplier,Tools,collected
+toolstation,Tool Station,Tools,collected
+asiantoolscenter,Asian Tools Center,Tools,collected
+porta,Porta,Sanitary,collected
+iqbalsanitary,Iqbal Sanitary,Sanitary,collected
+sanitarypk,Sanitary.pk,Sanitary,collected
+subrang,Subrang Paint Palace,Paint,collected
+pakpaint,Pak Paint Store,Paint,collected
+pakcommunications,Pak Communications,Networking,collected
+mbcommunication,MB Communication,Networking,collected
