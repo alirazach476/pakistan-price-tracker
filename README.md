@@ -1,6 +1,40 @@
-# Pakistan Price Tracker
+<p align="center"><img src="app/assets/logo.png" alt="Pakistan Price Tracker logo" width="240"></p>
 
-How do fuel prices and the dollar rate relate to food prices in Pakistan?
+<h1 align="center">Pakistan Price Tracker</h1>
+
+<p align="center"><b>Food, fuel, currency and construction prices across Pakistan, in one dashboard with AI agents.</b><br>
+How do fuel prices and the dollar rate relate to food prices?</p>
+
+<p align="center">
+![Python-3.12](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge) ![Streamlit-dashboard](https://img.shields.io/badge/Streamlit-dashboard-FF4B4B?style=for-the-badge) ![PySpark-cleaning](https://img.shields.io/badge/PySpark-cleaning-E25A1C?style=for-the-badge)
+![dbt + DuckDB-warehouse](https://img.shields.io/badge/dbt_+_DuckDB-warehouse-FF694B?style=for-the-badge) ![LangChain + Groq-AI agents](https://img.shields.io/badge/LangChain_+_Groq-AI_agents-0B8F68?style=for-the-badge)
+</p>
+
+![Overview page](docs/screenshots/overview.jpg)
+
+## What it does
+
+| | |
+|---|---|
+| **Collects** | Official weekly prices by city (PBS), monthly history from 2004 (WFP), exchange rates, inflation, construction and world fuel prices |
+| **Cleans and models** | PySpark to price per kg or litre, then a tested dbt star schema in DuckDB |
+| **Analyses** | How food prices move with diesel and the dollar, and how cities differ |
+| **Shows** | A light and dark Streamlit dashboard with maps, charts, filters and CSV downloads |
+| **Answers** | Three AI agents that plan their steps, query the data and show their work |
+
+## Screenshots
+
+The screenshots show official data only.
+
+| AI agents | Construction materials |
+|---|---|
+| ![AI agents answering a building cost question](docs/screenshots/ai-agents.jpg) | ![Construction material prices by city](docs/screenshots/construction.jpg) |
+| **City comparison** | **Food price intelligence** |
+| ![Map and ranking of food basket cost by city](docs/screenshots/cities.jpg) | ![Price cards for essential foods](docs/screenshots/food.jpg) |
+| **Fuel and energy, dark mode** | **Inflation analytics** |
+| ![Fuel prices in dark mode](docs/screenshots/fuel.jpg) | ![Monthly food inflation and what moved the basket](docs/screenshots/inflation.jpg) |
+| **Overview, dark mode** | |
+| ![Overview page in dark mode](docs/screenshots/overview-dark.jpg) | |
 
 **Status:** collection, PySpark cleaning, a tested dbt star schema, analysis, the dashboard and the assistant work on this computer. R2, MotherDuck and the daily schedule are not set up.
 
