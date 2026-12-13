@@ -15,22 +15,74 @@ def growth(total: pd.Series, what: str) -> str:
                     f"{total.iloc[-1] - total.iloc[-2]:+,.0f} {what} on {total.index[-1]:%d %b}", price=False)
 
 
-def kpis(f, weekly, food, basket):
+def chip(change: float | None, after: str) -> tuple[str, str]:
+    """(css class, words) for a change on the dark board; rising prices warm, falling ones green."""
+    if change is None or pd.isna(change):
+        return "", "no earlier figure"
+    return ("up" if change > 0 else "down" if change < 0 else ""), f"{'▲' if change > 0 else '▼' if change < 0 else '■'} {change:+.1f}% {after}"
+
+
+def board(f, food, basket):
+    """The headline: what a basket costs now, how it has moved, and three figures that drive it."""
     cost = basket.mean(axis=1) if len(basket) else EMPTY
     months = metrics.month_means(metrics.wide(food)) if len(food) else pd.DataFrame()
     inflation = metrics.change(metrics.index(months)).dropna() if len(months) > 1 else EMPTY
     fuel = metrics.wide(f.official(data.weekly()[lambda p: p.item_key == "petrol"], what=False))
-    petrol = fuel["petrol"] if "petrol" in fuel else EMPTY
     rates = data.rates()["USD"].dropna()
     dollar = f.crop(rates)
-    if len(dollar) < 2:
-        dollar = rates.tail(2)
+    dollar = dollar if len(dollar) > 1 else rates.tail(2)
+
+    def stat(label, value, state, note):
+        return f'<div class="ppt-stat"><span>{label}</span><b>{value}</b><em class="{state}">{ui.text(note)}</em></div>'
+
+    stats = []
+    if "petrol" in fuel:
+        stats.append(stat("⛽ Petrol, per litre", f"Rs {fuel['petrol'].iloc[-1]:,.1f}",
+                          *chip(metrics.last_valid_change(fuel, 4).get("petrol"), "in 4 wks")))
+    stats.append(stat(f"💵 US dollar, {dollar.index[-1]:%b %Y}", f"Rs {dollar.iloc[-1]:,.1f}",
+                      *chip((dollar.iloc[-1] / dollar.iloc[-2] - 1) * 100, "on month")))
+    if len(inflation):
+        value = inflation.iloc[-1]
+        stats.append(stat("📈 Food inflation, monthly", f"{value:+.1f}%", "", f"{inflation.index[-1]:%b %Y}, not the official CPI"))
+    with st.container(key="board"):
+        left, right = st.columns([1, 1.35], vertical_alignment="center")
+        with left:
+            if len(cost):
+                state, words = chip(metrics.last_valid_change(cost.to_frame("c"), 4).get("c"), "vs 4 weeks earlier")
+                headline = (f'<div class="ppt-lead">Average food basket, {ui.text(f.place)}</div>'
+                            f'<div class="ppt-big">Rs {cost.iloc[-1]:,.0f}</div><span class="ppt-chip {state}">{ui.text(words)}</span>'
+                            f'<div class="ppt-lead">One unit each of {len(basket.attrs["items"])} everyday foods. Not a household budget.</div>')
+                when = f"Week of {cost.index[-1]:%d %b %Y}"
+            else:
+                headline, when = '<div class="ppt-lead">No basket for these filters.</div>', "Overview"
+            st.html(f'<span class="ppt-eyebrow"><i></i>{when}</span>{headline}<div class="ppt-stats">{"".join(stats)}</div>')
+        with right:
+            if len(cost) > 2:
+                st.plotly_chart(charts.board(cost, 340), theme=None, config={"displayModeBar": False}, key="plot_board",
+                                alt="Food basket cost by week")
+
+
+def ticker(table: pd.DataFrame):
+    names, change = data.names(), metrics.last_valid_change(table, 4)
+    parts = []
+    for key in table:
+        line = table[key].dropna()
+        if line.empty:
+            continue
+        step = change.get(key)
+        move = "" if step is None or pd.isna(step) else ui.delta(step)
+        parts.append(f'<span>{ui.ICONS.get(key, "")} {ui.text(names[key])}<b>Rs {line.iloc[-1]:,.0f}</b>{move}</span>')
+    if parts:
+        st.html(f'<div class="ppt-ticker"><div>{"".join(parts)}{"".join(parts)}</div></div>')
+
+
+def kpis(f, weekly, food):
     records = data.records()
     total = records.groupby("date").records.sum().cumsum()
     sources = records.groupby("source").date.min().value_counts().sort_index().cumsum()
     products = f.products(data.products())
 
-    first, second = st.columns(4), st.columns(4)
+    first = st.columns(4)
     with first[0]:
         if len(products):
             by_day = products.groupby("collected").size()
@@ -53,37 +105,9 @@ def kpis(f, weekly, food, basket):
             ui.kpi("groups", "Food categories", f"{food.category.nunique()}", "",
                    ui.delta(None, "official price list"), icon=":material/category:")
     with first[2]:
-        step = metrics.last_valid_change(cost.to_frame("c"), 4).get("c") if len(cost) else None
-        ui.kpi("basket", "Average food basket", f"Rs {cost.iloc[-1]:,.0f}" if len(cost) else "–",
-               f"{len(basket.attrs['items'])} items" if len(cost) else "", ui.delta(step, "vs 4 weeks earlier"), cost,
-               ":material/shopping_basket:",
-               "One kg, litre, dozen or loaf of each food item that every city reports. Not a household budget.")
-    with first[3]:
-        if len(inflation):
-            foot = (ui.delta(inflation.iloc[-1] - inflation.iloc[-2],
-                             f"vs {inflation.index[-2]:%b} ({inflation.iloc[-2]:+.1f}%)", suffix=" pts")
-                    if len(inflation) > 1 else ui.delta(None))
-            ui.kpi("inflation", "Monthly food inflation", f"{inflation.iloc[-1]:+.1f}%", f"{inflation.index[-1]:%b %Y}",
-                   foot, inflation, ":material/trending_up:",
-                   "Change in average prices from the month before; every item counts equally. Not the official CPI.")
-        else:
-            ui.kpi("inflation", "Monthly food inflation", "–", "", ui.delta(None, "needs two full months"),
-                   icon=":material/trending_up:")
-    with second[0]:
-        ui.kpi("petrol", "Petrol", f"Rs {petrol.iloc[-1]:,.1f}" if len(petrol) else "–", "per litre",
-               ui.delta(metrics.last_valid_change(fuel, 4).get("petrol") if len(petrol) else None, "vs 4 weeks earlier"),
-               petrol, ":material/local_gas_station:")
-    with second[1]:
-        market = data.open_market()
-        note = (f" Open market on {market.date.iloc[-1]:%d %b %Y}: buy {market.buy_rate.iloc[-1]:.2f}, "
-                f"sell {market.sell_rate.iloc[-1]:.2f}.") if len(market) else ""
-        ui.kpi("usd", "US dollar", f"Rs {dollar.iloc[-1]:,.2f}", f"{dollar.index[-1]:%b %Y} average",
-               ui.delta((dollar.iloc[-1] / dollar.iloc[-2] - 1) * 100, "vs month before", number="+.2f"),
-               dollar.tail(36), ":material/currency_exchange:", "World Bank monthly official average." + note)
-    with second[2]:
         ui.kpi("records", "Price records", f"{total.iloc[-1]:,.0f}", "", growth(total, "records"), total,
                ":material/database:", "All processed official and shop price records. Not changed by the filters.")
-    with second[3]:
+    with first[3]:
         ui.kpi("sources", "Data sources", f"{sources.iloc[-1]:,.0f}", "with data", growth(sources, "sources"), sources,
                ":material/hub:", "Official sources and shops with at least one record. Not changed by the filters.")
 
@@ -162,12 +186,15 @@ def weeks_and_map(f, weekly):
 
 
 def render(f):
-    ui.head("Overview", "Essential food, fuel and dollar prices across Pakistan, and what shops charge online.")
+    st.session_state["_tone"] = 0
     weekly = f.official(data.weekly())
     food = weekly[~weekly.item_key.isin(data.FUEL)]
-    kpis(f, weekly, food, f.basket())
-
+    board(f, food, f.basket())
     national = metrics.wide(weekly)
+    if len(national):
+        ticker(national)
+    kpis(f, weekly, food)
+
     if len(national):
         ui.section("Everyday essentials", "Latest price and the change over 4 weeks.")
         ui.price_tiles(national, TILES, data.names(), data.items().unit)

@@ -69,7 +69,7 @@ class Unanswerable(Exception):
     pass
 
 
-def database(path=ROOT / WAREHOUSE) -> duckdb.DuckDBPyConnection:
+def database(path=ROOT / WAREHOUSE, extra: dict | None = None) -> duckdb.DuckDBPyConnection:
     """An in-memory copy of the official data, with file and network access switched off."""
     con = duckdb.connect()
     con.execute(f"ATTACH '{Path(path).as_posix()}' AS w (READ_ONLY)")
@@ -93,6 +93,10 @@ def database(path=ROOT / WAREHOUSE) -> duckdb.DuckDBPyConnection:
         FROM w.gold.fact_fx_rate f JOIN w.gold.dim_date d USING (date_key)
         WHERE f.source = 'worldbank_gem'""")
     con.execute("DETACH w")
+    for name, table in (extra or {}).items():  # more tables, for the agents
+        con.register("incoming", table)
+        con.execute(f'CREATE TABLE "{name}" AS SELECT * FROM incoming')
+        con.unregister("incoming")
     con.execute("SET enable_external_access = false")
     con.execute("SET lock_configuration = true")
     return con

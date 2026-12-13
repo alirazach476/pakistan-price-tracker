@@ -13,7 +13,7 @@ toolbarMode = "minimal"
 font = "Inter, system-ui, sans-serif"
 headingFont = "Inter, system-ui, sans-serif"
 baseFontSize = 14
-baseRadius = "0.5rem"
+baseRadius = "0.8rem"
 showWidgetBorder = true
 metricValueFontSize = "1.5rem"
 

@@ -11,6 +11,11 @@ PLOT = {"displaylogo": False, "modeBarButtonsToRemove": ["select2d", "lasso2d", 
         "toImageButtonOptions": {"format": "png", "scale": 2}}
 
 PAGES = {}  # address -> st.Page, filled by the shell so pages can link to each other
+TONES = ("#0ea371", "#3b6fe0", "#8b5cf6", "#db4b82")  # card accents, in turn; decoration only, never a meaning
+ICONS = {"wheat_flour": "🌾", "sugar": "🍬", "cooking_oil": "🛢️", "chicken": "🍗", "milk": "🥛", "eggs": "🥚", "tomatoes": "🍅",
+         "onions": "🧅", "potatoes": "🥔", "garlic": "🧄", "rice_basmati": "🍚", "rice_irri": "🍚", "salt": "🧂", "bread": "🍞",
+         "ghee": "🧈", "beef": "🥩", "tea": "🍵", "petrol": "⛽", "diesel": "🚚", "lpg": "🔥",
+         "daal_masoor": "🫘", "daal_chana": "🫘", "daal_moong": "🫘", "daal_mash": "🫘"}
 
 
 def inject():
@@ -26,6 +31,7 @@ def text(value) -> str:
 
 
 def head(title: str, about: str):
+    st.session_state["_tone"] = 0
     st.html(f'<div class="ppt-hero"><div class="ppt-title">{text(title)}</div><div class="ppt-sub">{text(about)}</div></div>')
 
 
@@ -88,12 +94,14 @@ def delta(value: float | None, after: str = "", price: bool = True, number: str 
 
 def kpi(key: str, label: str, value: str, unit: str = "", foot: str = "", spark: pd.Series | None = None,
         icon: str = "", about: str = ""):
+    tone = st.session_state.get("_tone", 0) % len(TONES)
+    st.session_state["_tone"] = tone + 1
     with st.container(key=f"kpi_{key}", height="stretch"):
         st.markdown(f":gray[{icon}] :small[{label}]" if icon else f":small[{label}]", help=about or None)
-        st.html(f'<div class="ppt-kpi-value">{text(value)}<span class="ppt-kpi-unit">{text(unit)}</span></div>'
+        st.html(f'<div class="ppt-kpi-value tone-{tone}">{text(value)}<span class="ppt-kpi-unit">{text(unit)}</span></div>'
                 f'<div class="ppt-kpi-foot">{foot}</div>')
         if spark is not None and spark.dropna().size > 1:
-            st.plotly_chart(charts.sparkline(spark), theme=None, config={"displayModeBar": False}, key=f"spark_{key}",
+            st.plotly_chart(charts.sparkline(spark, TONES[tone]), theme=None, config={"displayModeBar": False}, key=f"spark_{key}",
                             alt=f"{label} over time")
 
 
@@ -109,7 +117,7 @@ def price_tiles(table: pd.DataFrame, keys: list, names: dict, units: pd.Series, 
             line = table[key].dropna()
             step = (line.iloc[-1] / line.iloc[-5] - 1) * 100 if len(line) > 4 else None
             with column:
-                kpi(f"{prefix}_{key}", names[key], f"Rs {line.iloc[-1]:,.0f}", f"per {units[key]}",
+                kpi(f"{prefix}_{key}", f"{ICONS.get(key, '')} {names[key]}".strip(), f"Rs {line.iloc[-1]:,.0f}", f"per {units[key]}",
                     delta(step, "in 4 weeks"), line)
 
 

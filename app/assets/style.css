@@ -3,37 +3,108 @@
 [data-testid="stHeader"] { background: transparent; }
 h1, h2, h3 { letter-spacing: -0.015em; }
 
+/* Backdrop: soft colour washes behind everything, so the glass cards have something to sit on. */
+[data-testid="stApp"] {
+  background-image:
+    radial-gradient(900px 520px at 8% -8%, color-mix(in srgb, #10b981 17%, transparent), transparent 70%),
+    radial-gradient(760px 480px at 102% 4%, color-mix(in srgb, #3b82f6 13%, transparent), transparent 70%),
+    radial-gradient(820px 620px at 60% 108%, color-mix(in srgb, #8b5cf6 11%, transparent), transparent 70%);
+  background-attachment: fixed; }
+
 /* Cards: every container whose key starts with card_ or kpi_. */
 [class*="st-key-card_"], [class*="st-key-kpi_"] {
-  background: var(--ppt-surface);
-  border: 1px solid var(--ppt-border);
-  border-radius: 14px;
-  box-shadow: 0 2px 10px rgba(10, 18, 32, .06);
-  transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+  background: color-mix(in srgb, var(--ppt-surface) 84%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--ppt-border) 70%, transparent);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(10, 18, 32, .05), 0 12px 32px -14px rgba(10, 18, 32, .22);
+  transition: box-shadow .22s ease, border-color .22s ease, transform .22s ease;
 }
-[class*="st-key-card_"] { padding: 1rem 1.1rem .7rem; }
-[class*="st-key-kpi_"] { padding: .85rem 1rem .6rem; height: 100%;
-  border-top: 3px solid var(--ppt-accent);
-  background: linear-gradient(170deg, color-mix(in srgb, var(--ppt-accent) 9%, var(--ppt-surface)), var(--ppt-surface) 58%); }
+[class*="st-key-card_"] { padding: 1.15rem 1.25rem .8rem; }
+[class*="st-key-kpi_"] { --tone: #0ea371; position: relative; overflow: hidden; padding: 1rem 1.15rem .7rem; height: 100%;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--tone) 17%, var(--ppt-surface)), color-mix(in srgb, var(--ppt-surface) 90%, transparent) 62%); }
+[class*="st-key-kpi_"]:has(.tone-1) { --tone: #3b6fe0; }
+[class*="st-key-kpi_"]:has(.tone-2) { --tone: #8b5cf6; }
+[class*="st-key-kpi_"]:has(.tone-3) { --tone: #db4b82; }
+[class*="st-key-kpi_"]::before { content: ""; position: absolute; left: 0; top: 18%; bottom: 18%; width: 4px; border-radius: 0 6px 6px 0;
+  background: var(--tone); box-shadow: 0 0 18px var(--tone); }
+[class*="st-key-kpi_"]::after { content: ""; position: absolute; right: -38px; top: -46px; width: 130px; height: 130px; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tone) 38%, transparent), transparent 70%); pointer-events: none; }
 [class*="st-key-card_"]:hover, [class*="st-key-kpi_"]:hover {
-  border-color: color-mix(in srgb, var(--ppt-accent) 45%, var(--ppt-border));
-  box-shadow: 0 10px 26px rgba(10, 18, 32, .13);
+  border-color: color-mix(in srgb, var(--ppt-accent) 55%, var(--ppt-border));
+  box-shadow: 0 2px 4px rgba(10, 18, 32, .06), 0 22px 44px -16px rgba(10, 18, 32, .32);
 }
-[class*="st-key-kpi_"]:hover { transform: translateY(-2px); }
+[class*="st-key-kpi_"]:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--tone) 60%, transparent); }
 
-/* Page header: a navy-to-emerald band with a soft glow in one corner. */
-.ppt-hero { position: relative; overflow: hidden; border-radius: 16px; padding: 1.35rem 1.6rem; color: #fff;
-  background: linear-gradient(115deg, #062b17 0%, #0d4d27 55%, #16803a 100%); box-shadow: 0 10px 28px rgba(9, 70, 35, .28);
-  border-bottom: 4px solid #ffbf00; }
-.ppt-hero::after { content: ""; position: absolute; right: -60px; top: -90px; width: 280px; height: 280px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 191, 0, .38), transparent 68%); }
-.ppt-hero .ppt-title { font-size: 1.8rem; }
-.ppt-hero .ppt-sub { opacity: .84; }
+/* Page header: deep green with coloured light and a fine grid. */
+.ppt-hero { position: relative; overflow: hidden; border-radius: 24px; padding: 1.8rem 2rem; color: #fff;
+  background:
+    radial-gradient(520px 260px at 88% -20%, rgba(255, 191, 0, .42), transparent 70%),
+    radial-gradient(480px 300px at 55% 130%, rgba(56, 189, 248, .30), transparent 70%),
+    linear-gradient(120deg, #041a10 0%, #07351f 50%, #0f6b3a 100%);
+  box-shadow: 0 24px 48px -22px rgba(4, 60, 32, .65); }
+.ppt-hero::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 34px 34px; -webkit-mask-image: linear-gradient(105deg, transparent 35%, #000); mask-image: linear-gradient(105deg, transparent 35%, #000); }
+.ppt-hero .ppt-title { font-size: 2.1rem; font-weight: 750; }
+.ppt-hero .ppt-sub { opacity: .82; font-size: .98rem; }
 
-.ppt-section { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; margin: .5rem 0 -.2rem; }
-.ppt-section span { font-size: 1.12rem; font-weight: 650; letter-spacing: -.015em; padding-left: .65rem;
-  border-left: 4px solid #ffbf00; line-height: 1.25; }
-.ppt-section small { opacity: .62; font-size: .8rem; }
+/* The headline board on the overview. It stays dark in both themes, so its own colours are fixed. */
+.st-key-board { position: relative; overflow: hidden; border-radius: 28px; padding: 1.7rem 1.9rem 1.2rem; color: #fff;
+  background:
+    radial-gradient(640px 340px at 100% 0%, rgba(45, 212, 191, .28), transparent 70%),
+    radial-gradient(520px 320px at 0% 110%, rgba(139, 92, 246, .28), transparent 70%),
+    linear-gradient(135deg, #04130d 0%, #06271a 55%, #0a3d28 100%);
+  border: 1px solid rgba(255, 255, 255, .09); box-shadow: 0 34px 60px -28px rgba(3, 40, 24, .75); }
+.ppt-eyebrow { display: inline-flex; align-items: center; gap: .5rem; font-size: .72rem; font-weight: 650; letter-spacing: .12em;
+  text-transform: uppercase; color: #a7f3d0; border: 1px solid rgba(167, 243, 208, .28); border-radius: 99px; padding: .22rem .8rem; }
+.ppt-eyebrow i { width: .5rem; height: .5rem; border-radius: 50%; background: #34d399; animation: ppt-pulse 1.8s ease-out infinite; }
+@keyframes ppt-pulse { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .7); } 100% { box-shadow: 0 0 0 10px rgba(52, 211, 153, 0); } }
+.ppt-lead { font-size: .92rem; color: #b7d3c6; margin-top: 1.05rem; }
+.ppt-big { font-size: clamp(2.6rem, 4.4vw, 4rem); font-weight: 780; letter-spacing: -.045em; line-height: 1.05; color: #fff; }
+.ppt-chip { display: inline-block; font-size: .82rem; font-weight: 650; border-radius: 99px; padding: .2rem .7rem; margin-top: .45rem;
+  background: rgba(255, 255, 255, .1); color: #fff; }
+.ppt-chip.up { background: rgba(251, 146, 60, .2); color: #fdba74; }
+.ppt-chip.down { background: rgba(52, 211, 153, .2); color: #6ee7b7; }
+.ppt-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 1.3rem 0 .4rem; }
+.ppt-stat { border-radius: 16px; padding: .7rem .8rem; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .1); }
+.ppt-stat span { display: block; font-size: .72rem; color: #a9c8ba; }
+.ppt-stat b { display: block; font-size: 1.22rem; font-weight: 700; letter-spacing: -.02em; }
+.ppt-stat em { font-style: normal; font-size: .72rem; color: #a9c8ba; }
+.ppt-stat em.up { color: #fdba74; } .ppt-stat em.down { color: #6ee7b7; }
+
+/* Price ticker: the list is written twice, so moving by half loops without a jump. */
+.ppt-ticker { overflow: hidden; border-radius: 99px; padding: .6rem 0; border: 1px solid var(--ppt-border);
+  background: color-mix(in srgb, var(--ppt-surface) 84%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.ppt-ticker > div { display: flex; width: max-content; animation: ppt-scroll 60s linear infinite; }
+.ppt-ticker:hover > div { animation-play-state: paused; }
+.ppt-ticker > div > span { white-space: nowrap; padding: 0 1.3rem; font-size: .84rem; border-right: 1px solid var(--ppt-border); }
+.ppt-ticker > div > span > b { margin: 0 .35rem; }
+@keyframes ppt-scroll { to { transform: translateX(-50%); } }
+
+.ppt-section { display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin: 1.1rem 0 -.1rem; }
+.ppt-section span { font-size: 1.35rem; font-weight: 750; letter-spacing: -.025em; line-height: 1.25; padding-bottom: .3rem;
+  background: linear-gradient(90deg, #10b981, #3b82f6 60%, #8b5cf6) left bottom / 2.6rem 4px no-repeat; }
+.ppt-section small { opacity: .62; font-size: .82rem; }
+
+/* Sidebar: deeper gradient; the current page is a lit pill. */
+[data-testid="stSidebar"] { background-image: linear-gradient(185deg, #0b3a22 0%, #062014 48%, #04140d 100%); }
+[data-testid="stSidebarNavLink"] { border-radius: 12px; margin-bottom: 2px; transition: background .16s ease, transform .16s ease; }
+[data-testid="stSidebarNavLink"]:hover { transform: translateX(4px); }
+[data-testid="stSidebarNavLink"][aria-current="page"] { background: linear-gradient(90deg, rgba(255, 191, 0, .26), rgba(16, 185, 129, .16));
+  box-shadow: inset 3px 0 0 #ffbf00, 0 8px 18px -10px rgba(0, 0, 0, .6); }
+
+/* Tabs as a row of pills. */
+[data-testid="stTabs"] [role="tablist"] { gap: .35rem; flex-wrap: wrap; border: 0; }
+[data-testid="stTabs"] [role="tab"] { border-radius: 99px; padding: .3rem 1rem; height: auto; border: 1px solid var(--ppt-border);
+  background: color-mix(in srgb, var(--ppt-surface) 80%, transparent); }
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] { background: linear-gradient(100deg, #059669, #0f766e); border-color: transparent; }
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p { color: #fff; font-weight: 650; }
+[data-testid="stTabs"] [data-baseweb="tab-highlight"], [data-testid="stTabs"] [data-baseweb="tab-border"] { display: none; }
+
+[data-testid="stBaseButton-primary"], [data-testid="stBaseButton-primaryFormSubmit"] { border: 0; border-radius: 99px; padding-inline: 1.3rem;
+  background: linear-gradient(100deg, #059669, #2563eb); box-shadow: 0 10px 22px -10px rgba(37, 99, 235, .8); }
 
 .ppt-title { font-size: 1.5rem; font-weight: 650; letter-spacing: -.02em; line-height: 1.2; }
 .ppt-sub { opacity: .68; font-size: .9rem; margin-top: .25rem; max-width: 78ch; }
@@ -41,7 +112,7 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 .ppt-card-note { opacity: .66; font-size: .8rem; line-height: 1.4; margin-top: .15rem; }
 
 .ppt-kpi-label { display: flex; justify-content: space-between; gap: .5rem; font-size: .8rem; opacity: .75; }
-.ppt-kpi-value { font-size: 1.6rem; font-weight: 650; letter-spacing: -.025em; line-height: 1.25; margin-top: .2rem; }
+.ppt-kpi-value { font-size: 1.85rem; font-weight: 750; letter-spacing: -.025em; line-height: 1.25; margin-top: .2rem; }
 .ppt-kpi-unit { font-size: .82rem; font-weight: 500; opacity: .6; letter-spacing: 0; margin-left: .2rem; }
 .ppt-kpi-foot { font-size: .78rem; min-height: 1.2rem; }
 .ppt-kpi-foot .muted { opacity: .62; }
@@ -92,3 +163,5 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 
 /* A table's own toolbar appears on hover; keep it clear of the CSV button above the table. */
 [class*="st-key-card_"] [data-testid="stElementToolbar"] { right: 5.6rem; }
+
+@media (max-width: 640px) { .ppt-stats { grid-template-columns: 1fr; } .st-key-board { padding: 1.2rem 1rem; } .ppt-hero { padding: 1.3rem 1.2rem; } .ppt-hero .ppt-title { font-size: 1.5rem; } }

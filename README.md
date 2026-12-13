@@ -51,7 +51,7 @@ holds up once extreme months are discounted.
 streamlit run app/streamlit_app.py   # opens http://localhost:8501, this computer only
 ```
 
-Thirteen pages: overview, food prices, grocery shops, product explorer, cities, construction, inflation, fuel,
+Fourteen pages: overview, AI agents, food prices, grocery shops, product explorer, cities, construction, inflation, fuel,
 currency, history, insights (with the assistant), data sources and pipeline monitoring. Filters
 stay in the address bar, so a view can be bookmarked. Light and dark follow the system or the
 button at the top right.
@@ -122,6 +122,14 @@ In Tableau Public, connect to `prices.csv` and build:
 3. Fuel and food: the index with `category` on Colour.
 
 PBS and WFP are separate series, so keep `source` as a filter rather than averaging them.
+
+## AI agents
+
+The "AI Agents" page, or `python -m pipeline.agents "your question"`, routes a question to one of
+three agents: price analyst, building cost agent or economy agent. Each plans its own steps (at
+most 6), runs checked read-only queries on an in-memory copy of the official data, and shows every
+step. Cost estimates are calculated in code, not by the model. Questions and query results go to
+Groq. No shop data is included. Their accuracy has not been measured on a question set.
 
 ## Sources
 

@@ -9,6 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from pipeline import analysis, assistant, catalogue, recent
+from pipeline import agents
 from pipeline import construction as build
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -176,6 +177,17 @@ def matches() -> pd.DataFrame:
 @st.cache_data
 def shapes() -> dict:
     return json.loads((ASSETS / "pakistan.json").read_text(encoding="utf-8"))
+
+
+@st.cache_resource(show_spinner=False)
+def _agents(stamp):
+    return agents.database(WAREHOUSE, ROOT / "data")
+
+
+def agent_database():
+    """The agents' in-memory copy of the official data, rebuilt when any of its files change."""
+    files = [ROOT / "data" / f for f in (build.BUILD_FILE, build.FOSSIL_FILE, recent.CPI_FILE)]
+    return _agents(warehouse_stamp() + _stamp(*files))
 
 
 @st.cache_resource(show_spinner=False)

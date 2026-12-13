@@ -300,20 +300,38 @@ def pakistan_map(shapes: dict, cities: pd.Series, regions: pd.Series, number: st
     return style(fig, height, legend=False)
 
 
-def sparkline(values: pd.Series) -> go.Figure:
+def sparkline(values: pd.Series, color: str | None = None) -> go.Figure:
     t = tokens()
+    color = color or t["series"][0]
     values = values.dropna()
-    fig = go.Figure(go.Scatter(x=values.index, y=values, mode="lines", line=dict(color=t["series"][0], width=1.6),
+    fig = go.Figure(go.Scatter(x=values.index, y=values, mode="lines", line=dict(color=color, width=2.2, shape="spline", smoothing=0.5),
                                hovertemplate="%{x|%d %b %Y}: %{y:,.1f}<extra></extra>"))
     if len(values):
-        fill_under(fig, t["series"][0], 0.4)
+        fill_under(fig, color, 0.45)
         fig.add_scatter(x=values.index[-1:], y=values[-1:], mode="markers", hoverinfo="skip",
-                        marker=dict(color=t["series"][0], size=5))
-    fig.update_layout(height=38, margin=dict(l=0, r=4, t=4, b=4), showlegend=False, paper_bgcolor="rgba(0,0,0,0)",
+                        marker=dict(color=color, size=7))
+    fig.update_layout(height=52, margin=dict(l=0, r=4, t=4, b=4), showlegend=False, paper_bgcolor="rgba(0,0,0,0)",
                       plot_bgcolor="rgba(0,0,0,0)",
                       hoverlabel=dict(bgcolor=t["surface"], font=dict(family=FONT, color=t["ink"], size=11)))
     fig.update_xaxes(visible=False)
     fig.update_yaxes(visible=False)
+    return fig
+
+
+def board(values: pd.Series, height: int = 300) -> go.Figure:
+    """The headline line on the overview's dark panel: fixed light-on-dark colours in both themes."""
+    values = values.dropna()
+    fig = go.Figure(go.Scatter(x=values.index, y=values, mode="lines", line=dict(color="#5eead4", width=3.2),
+                               hovertemplate="%{x|%d %b %Y}<br><b>Rs %{y:,.0f}</b><extra></extra>"))
+    fill_under(fig, "#2dd4bf", 0.5)
+    fig.add_scatter(x=values.index[-1:], y=values[-1:], mode="markers", hoverinfo="skip",
+                    marker=dict(color="#ffbf00", size=13, line=dict(color="rgba(255,191,0,.35)", width=9)))
+    fig.update_layout(height=height, margin=dict(l=4, r=16, t=16, b=4), showlegend=False, hovermode="x",
+                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(family=FONT, size=11, color="#9cc3b2"),
+                      hoverlabel=dict(bgcolor="#06271a", bordercolor="#2dd4bf", font=dict(family=FONT, color="#ffffff")))
+    fig.update_xaxes(showgrid=False, zeroline=False, showline=False, automargin=True)
+    fig.update_yaxes(gridcolor="rgba(255,255,255,.09)", zeroline=False, showline=False, tickprefix="Rs ", tickformat=",.0f", nticks=5,
+                     automargin=True)
     return fig
 
 
